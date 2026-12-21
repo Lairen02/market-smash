@@ -1,7 +1,13 @@
 <h1 align="center">📉 敲盤！ MARKET SMASH 🔨</h1>
 <p align="center"><strong>還在看著朋友躺著賺，自己的股票卻一路往下掉？</strong><br>給你三分鐘、一百萬遊戲幣，還有一把能把股價敲回去的槌子。</p>
 <p align="center"><a href="https://market-smash-ren.lairen0211.chatgpt.site/"><img alt="立即開盤，線上遊玩" src="https://img.shields.io/badge/▶_立即開盤-線上遊玩-c1ff53?style=for-the-badge&labelColor=151e30"></a></p>
-<p align="center">單人模式已開放　·　桌機與手機　·　免安裝</p>
+<p align="center">單人 180 秒　·　同機雙人 30 秒　·　手機也能玩</p>
+
+[![主頁即時 K 線與錘子錯屏示範，點圖開玩](media/menu.gif)](https://market-smash-ren.lairen0211.chatgpt.site/)
+
+**點圖進入遊戲，再敲一下主頁的閃電錘。** 留意最右邊那根 K 線，看看這一槌能把它拉多高。
+
+[⚔️ 直接雙人對戰](https://market-smash-ren.lairen0211.chatgpt.site/?mode=duel)　·　[🧪 手機測試入口](https://market-smash-ren.lairen0211.chatgpt.site/?mode=test)　·　[🎯 操作速查](#操作速查)
 
 > **快訊｜土撥鼠襲擊交易所！**  
 > 倒數兩秒。你要先賣出避險，還是握緊槌子，等白線滑進金色區？
@@ -51,9 +57,25 @@
 - **我重生了我負債千億**　累計破產 10 次。
 - **搏一搏把單車變寶馬**　單次股價變動或敲擊獲利至少 1,000 萬。
 
-## 下一站・好友對戰
+## 雙人敲盤｜同機測試
 
-「把自己的股票敲回來，再把朋友的盤敲下去！」這是規劃中的多人玩法。目前只提供測試模式的房間預覽，尚未支援連線或配對。
+[![雙人實機對戰，點圖挑戰朋友](media/duel.gif)](https://market-smash-ren.lairen0211.chatgpt.site/?mode=duel)
+
+把手機放在兩人中間，各點自己的判定條。共用鍵盤時，左邊按 **F**，右邊按 **J**。兩人各拿 100 萬，承受相同行情，30 秒後比誰的錢多。對戰不影響單人存款，目前限同一台裝置。
+
+<details>
+<summary>最後一秒落後 5 萬，能靠一槌翻盤嗎？</summary>
+
+能！如果對手沒出手，你敲中金色就賺 4 萬，對手再扣 2 萬，反超 1 萬。綠色穩賺 2 萬，紅色會虧 1 萬。
+
+</details>
+
+<details>
+<summary>手機沒有鍵盤，怎麼進入測試版？</summary>
+
+點主頁「開啟測試」，或從上方手機測試入口進入。回到主頁按「退出測試」即可切回正式資金。
+
+</details>
 
 ## 本機執行
 

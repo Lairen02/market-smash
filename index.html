@@ -40,14 +40,32 @@ summary{cursor:pointer;color:#c5d2e7}#advanced{margin:8px 0 12px;font-size:14px}
 .actions{margin-bottom:20px}.actions button{flex:1;padding:12px 2px}#trainer .next{color:#111a17;background:var(--l);box-shadow:0 0 0 3px #c1ff532e}#trainer button:disabled{opacity:.55}#trainer .go{font-size:15px;padding:12px}#guide details{max-width:660px;margin:10px auto}
 @media(max-width:600px){#trainer h2{font-size:20px}#trainer p{font-size:14px}#directionText{font-size:11px}#directions button{font-size:12px;padding:8px 6px}#game #advanced{font-size:12px}#game .box{padding:8px}#demoGraph{height:100px}#trainer .go{padding:9px 6px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){#tape svg,#demoQ:not(:disabled) i{animation:none!important}}
-#payout{display:flex;justify-content:space-between;gap:5px;padding:7px 10px;background:#0b1723;border-radius:8px;margin-top:8px;font-size:14px;font-variant-numeric:tabular-nums}#strike{color:#ffdc65}#net{font-weight:700}#payout span{text-align:right}@media(max-width:600px){#payout{font-size:11px;padding:6px 4px;flex-wrap:wrap}} #spread{color:#adc0d7;font-size:13px;margin-top:6px;line-height:1.5;font-variant-numeric:tabular-nums}#spread b{color:#e8efff}#estimate{letter-spacing:0}@media(max-width:480px){#spread{font-size:11px}#game #mode,#estimate{font-size:11px}}#gear{gap:8px}#gear span{font-size:13px}#gear #slider{touch-action:pan-y;height:36px;cursor:pointer}#gear #mult{min-width:46px}#gear button{min-width:42px;min-height:40px}#advanced{margin:3px 0}#keysHint{margin:0}</style>
+#payout{display:flex;justify-content:space-between;gap:5px;padding:7px 10px;background:#0b1723;border-radius:8px;margin-top:8px;font-size:14px;font-variant-numeric:tabular-nums}#strike{color:#ffdc65}#net{font-weight:700}#payout span{text-align:right}@media(max-width:600px){#payout{font-size:11px;padding:6px 4px;flex-wrap:wrap}} #spread{color:#adc0d7;font-size:13px;margin-top:6px;line-height:1.5;font-variant-numeric:tabular-nums}#spread b{color:#e8efff}#estimate{letter-spacing:0}@media(max-width:480px){#spread{font-size:11px}#game #mode,#estimate{font-size:11px}}#gear{gap:8px}#gear span{font-size:13px}#gear #slider{touch-action:pan-y;height:36px;cursor:pointer}#gear #mult{min-width:46px}#gear button{min-width:42px;min-height:40px}#advanced{margin:3px 0}#keysHint{margin:0}
+#landing #tape{width:100vw;height:100vh;inset:0;border-radius:0;background:none;opacity:.32}
+#hammer{cursor:pointer;touch-action:manipulation;outline-offset:3px}
+#hub #testBtn{width:auto;padding:7px 11px;font-size:13px;color:#9fe2ff;background:#112736;box-shadow:none;border:1px solid #35607a}
+#hub #testBtn[aria-pressed=true]{color:#ffd96c;border-color:#ffcf69}
+#menuStatus{font:12px monospace}#arena{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#duelTime{font:900 25px monospace;color:#ccff66}
+.lane{min-width:0;border-radius:18px;padding:17px;background:#131f30;border-top:3px solid var(--team);color:var(--team);text-align:center}
+.lane b{font-size:clamp(18px,3vw,31px);display:block;margin:12px 0;color:white}
+.lane svg{width:100%;height:100px;background:repeating-linear-gradient(#0a111d 0 24px,#243044 24px 25px);border-radius:9px}
+.lane output{display:block;font-weight:bold;margin:12px 0;font-size:14px}
+.lane button{width:100%;padding:20px 10px;color:var(--team);touch-action:none;user-select:none;-webkit-touch-callout:none;transform:none}
+.lane button:active{background:#2d3c53}
+.rail{margin:0 0 17px;background:#d75670;height:24px;position:relative;border-radius:6px}
+.rail em{position:absolute;top:0;width:44%;height:100%;background:linear-gradient(90deg,#48c781 34%,#ffd349 34% 66%,#48c781 66%)}
+.rail i{position:absolute;height:34px;top:-5px;left:50%;width:4px;background:white;box-shadow:0 0 5px black;border-radius:2px}
+#verdict{text-align:center;margin:22px auto;font-weight:bold}#match{display:block;margin:auto}#multi p{font-size:14px}
+@media(max-width:550px){.lane{padding:10px 6px}.lane output{font-size:12px}#arena{gap:6px}.lane button{font-size:13px;padding:26px 6px}#menuStatus{font-size:11px}}
+</style>
 <aside id="fallback" class="box" style="max-width:500px;margin:12vh auto;line-height:1.8"><strong>MARKET SMASH</strong><h2>敲盤！遊戲尚未啟動</h2><p>檔案預覽可能無法執行遊戲。請先下載，若是 ZIP 檔，請先解壓縮。</p><p>在手機「我的檔案」找到下載的 HTML，選擇「開啟方式」→ Chrome。請確認瀏覽器允許 JavaScript。</p><i>看到四檔股票就可以開始了。</i></aside><main hidden><header><strong><i>▰▰</i> MARKET SMASH</strong><div><button id="prefs">設定</button> <button id="ach">成就</button> <button id="sound">音效 開</button> <button id="rank">♛ 排行榜</button></div></header>
 
-<div id="landing"><div id="tape" aria-hidden="true"></div><div id="hub"><div id="hero"><svg viewBox="0 0 510 220" fill="none"><defs><pattern id="introGrid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#93baff22"/></pattern><linearGradient id="introLine"><stop stop-color="#c1ff53" stop-opacity="0"/><stop offset="1" stop-color="#c1ff53"/></linearGradient></defs><path fill="url(#introGrid)" d="M0 15h510v190H0z"/><path d="M0 132L80 98 115 150 149 132 181 175 218 150 266 185 331 99 366 122 450 37M408 42L454 32 452 77" stroke="url(#introLine)" stroke-width="9" stroke-linejoin="round"/>
+<div id="landing"><canvas id="tape" aria-hidden="true"></canvas><div id="hub"><div id="hero"><svg role="button" tabindex="0" aria-label="敲擊主畫面的錘子" id="hammer" viewBox="0 0 510 220" fill="none"><defs><pattern id="introGrid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#93baff22"/></pattern><linearGradient id="introLine"><stop stop-color="#c1ff53" stop-opacity="0"/><stop offset="1" stop-color="#c1ff53"/></linearGradient></defs><path fill="url(#introGrid)" d="M0 15h510v190H0z"/><path d="M0 132L80 98 115 150 149 132 181 175 218 150 266 185 331 99 366 122 450 37M408 42L454 32 452 77" stroke="url(#introLine)" stroke-width="9" stroke-linejoin="round"/>
 <g transform="translate(247 120) rotate(-32)" stroke="#080f1b" stroke-width="5"><animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 -10;0 0" dur="3s" repeatCount="indefinite"/><rect x="-179" y="-14" width="170" height="28" rx="7" fill="#8496c8"/><path d="M-166 -12v24m15 -24v24m15 -24v24m15 -24v24m15 -24v24"/><rect x="-51" y="-73" width="108" height="132" rx="15" fill="#689133"/><rect x="-53" y="-79" width="95" height="127" rx="13" fill="#c1ff53"/><path d="M-51 -54H41M-51 23H41"/><path fill="#101823" stroke="none" d="M-10 -44H13L-3 -19H15L-18 14 -9 -10H-26Z"/></g><path stroke="#fff" stroke-width="4" d="M232 180l-30 -4m38 15 -16 12m62 -21 27 4m-34 6 14 17"/></svg><h1>敲盤<i>！</i></h1><p>給我三分鐘，把跌掉的敲回來。</p></div>
-<nav aria-label="主選單"><small id="menuStatus">●　MARKET SMASH　/　03:00</small>
+<nav aria-label="主選單"><div class="row"><small id="menuStatus"></small><button id="testBtn">測試版</button></div>
 <button id="solo"><b>01</b>單人模式<span>開始交易　↗</span></button>
-<button id="party" disabled><b>02</b>多人模式<span id="soon">尚未開放</span></button>
+<button id="party"><b>02</b>多人模式<span id="soon">同機雙人 β</span></button>
 <button id="options"><b>03</b>設置<span>按鍵與音效</span></button>
 <button id="how"><b>04</b>新手教學說明<span>跟著練習 →</span></button></nav></div>
 <div id="ticker"></div></div>
@@ -57,7 +75,11 @@ summary{cursor:pointer;color:#c5d2e7}#advanced{margin:8px 0 12px;font-size:14px}
 <button id="demoQ"><span id="demoLabel"></span><div id="demoTrack"><i></i></div></button>
 <div class="actions"><button id="dl">現股</button><button id="ds">放空</button><button id="db">買入</button><button id="de">賣出</button></div><div class="row"><button id="again">重練</button><button id="tryShort">練習放空 →</button><button class="go" id="practice">玩單人模式 →</button></div></div>
 <details class="box"><summary>快捷鍵與進階規則</summary><p id="lesson"></p><p>平穩期誤敲 6 次會凍結 3 秒。紅、綠、金分別回補這段最大跌幅的 3%、10%、20%。</p><p>新手先用 1 倍。槓桿會放大損益，成交後鎖定。權益降到初始保證金一半時強制平倉。持倉時本金不變，預估損益會隨市場變動。平倉、強平或收盤後才更新本金。收盤資金帶到下一局，歸零後補回 100 萬。</p></details></div>
-<div id="multi" hidden><button class="back">← 返回主頁</button><div class="box"><small>TEST ONLY　/　多人模式預覽</small><h2>好友對戰</h2><p>未來玩法預告：救回自己的股票，也能向好友的盤面發動攻擊。這裡只展示房間畫面，尚未連線。</p><div class="row"><b>玩家 01　你</b><em>VS</em><b>玩家 02　等待加入</b></div><p><button disabled>建立房間</button> <button disabled>加入房間</button></p></div></div>
+<div id="multi" hidden><div class="row"><button class="back">← 返回主頁</button><small>同機雙人 · 測試局</small></div>
+<div class="row"><h2>雙人敲盤</h2><b id="duelTime">30 秒</b></div><div id="arena"></div>
+<div id="verdict" role="status">兩人各有 100 萬，收盤時資金較高者獲勝。</div>
+<button id="match" class="go">開始對戰</button>
+<p>各按自己的色條或 F／J 鍵。綠色賺 2 萬，金色賺 4 萬並讓對方跌 2 萬，紅色虧 1 萬。每秒兩邊承受相同行情，對戰不影響單人資金。</p></div>
 <div id="home" hidden><button class="back">← 返回主頁</button><section><div><small><i>●　03:00　</i><b id="balance"></b></small><h1>敲盤<i>！</i></h1><p>選一檔股票，趁下跌時點圖表，把股價敲回去。</p></div>
 <svg viewBox="0 0 510 220" fill="none"><defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#93baff22"/></pattern><linearGradient id="s"><stop stop-color="#c1ff53" stop-opacity="0"/><stop offset="1" stop-color="#c1ff53"/></linearGradient></defs><path fill="url(#grid)" d="M0 15h510v190H0z"/><path d="M0 132L80 98 115 150 149 132 181 175 218 150 266 185 331 99 366 122 450 37M408 42L454 32 452 77" stroke="url(#s)" stroke-width="9" stroke-linejoin="round"/>
 <g transform="translate(247 120) rotate(-32)" stroke="#080f1b" stroke-width="5"><animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 -10;0 0" dur="3s" repeatCount="indefinite"/><rect x="-179" y="-14" width="170" height="28" rx="7" fill="#8496c8"/><path d="M-166 -12v24m15 -24v24m15 -24v24m15 -24v24m15 -24v24"/><rect x="-51" y="-73" width="108" height="132" rx="15" fill="#689133"/><rect x="-53" y="-79" width="95" height="127" rx="13" fill="#c1ff53"/><path d="M-51 -54H41M-51 23H41"/><path fill="#101823" stroke="none" d="M-10 -44H13L-3 -19H15L-18 14 -9 -10H-26Z"/></g><path stroke="#fff" stroke-width="4" d="M232 180l-30 -4m38 15 -16 12m62 -21 27 4m-34 6 14 17"/></svg></section>
@@ -363,6 +385,7 @@ cv.onpointerdown=hit;document.onkeydown=e=>{
  let old=keys.indexOf(e.code);if(old>=0)keys[old]=keys[listen];keys[listen]=e.code;listen=-1;bindings();save();return
  }
  if(e.target.id==='nick'||document.querySelector('dialog[open]'))return
+if(duel){if(['KeyF','KeyJ'].includes(e.code)){e.preventDefault();if(!e.repeat)smash(e.code==='KeyF'?0:1)}return}
  if(!e.repeat&&/^Key/.test(e.code)){seq=(seq+e.code.slice(3)).slice(-6);if(seq.endsWith('LAIRE')||seq.endsWith('LA'))return;if(seq==='LAIREN'){seq='';lab();return}}
  if(!run)return
  let i=keys.indexOf(e.code);if(i<0)return
@@ -406,14 +429,100 @@ $('rank').onclick=()=>show('歷史紀錄',run?'<p>交易時間持續倒數中</p
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 
-let path='',sticks=''
-function wave(i){return 255+82*Math.sin(i*Math.PI/16)+34*Math.cos(i*Math.PI/8)+22*Math.sin(i*Math.PI*.75)}
-for(let i=0;i<=128;i++){
- let x=i*20,y=wave(i),prev=wave(i-1),color=y<prev?'#64edb3':'#fc718c'
- path+=(i?'L':'M')+x+' '+y
- sticks+='<g fill="'+color+'" stroke="'+color+'"><path d="M'+x+' '+(Math.min(y,prev)-11)+'V'+(Math.max(y,prev)+12)+'"/><rect x="'+(x-5)+'" y="'+Math.min(y,prev)+'" width="10" height="'+Math.max(2,Math.abs(y-prev))+'"/></g>'
+
+const tape=$('tape'),brush=tape.getContext('2d'), hammer=$('hammer')
+let series=[],mid=100,dir=1,beat=0,lastPaint=-1e5,impact=-1000
+function nextBar(){
+ let open=mid
+ if(beat%8===0||Math.random()<.17)dir=-dir
+ if(mid>113)dir=-1;if(mid<87)dir=1
+ mid+=dir*(.8+Math.random()*2.5)+(Math.random()-.5)*2
+ series.push({open,high:Math.max(mid,open)+Math.random()*2,low:Math.min(mid,open)-Math.random()*2,close:mid})
+ if(series.length>68)series.shift()
+ beat++
 }
-$('tape').innerHTML='<svg viewBox="0 0 2560 500" preserveAspectRatio="none">'+sticks+'<path d="'+path+'" transform="translate(0 60)" stroke="#64b9ed" stroke-width="1.6" fill="none"/></svg>'
+for(let i=0;i<68;i++)nextBar()
+let barStart=performance.now(),lastQuote=0
+function paintTape(t){
+ if($('landing').hidden)return
+ if(!reduce.matches&&t-barStart>1750){nextBar();barStart=t}
+ let w=innerWidth,h=innerHeight,d=Math.min(2,devicePixelRatio)
+ if(tape.width!==Math.round(w*d)||tape.height!==Math.round(h*d)){tape.width=Math.round(w*d);tape.height=Math.round(h*d)}
+ brush.setTransform(d,0,0,d,0,0);brush.clearRect(0,0,w,h)
+ let bars=series.slice(w<640?-26:-64),step=w/bars.length,k=reduce.matches?1:Math.min(1,(t-barStart)/1750)
+ let y=v=>h*(.52-(v-100)/50)
+ for(let i=0;i<bars.length;i++){
+ let b=bars[i],x=step*(i+.5),active=i===bars.length-1
+ let v=active?b.open+(b.close-b.open)*k+Math.sin(k*12)*Math.sin(k*Math.PI)*1.4:b.close
+ let color=v>=b.open?'#50e6a9':'#ff658a'
+ brush.fillStyle=color;let a=y(active?Math.max(v,b.open)+k:b.high),z=y(active?Math.min(v,b.open)-k:b.low)
+ brush.fillRect(x,a,1.5,z-a);brush.fillRect(x-step*.29,Math.min(y(v),y(b.open)),step*.58,Math.max(2,Math.abs(y(v)-y(b.open))))
+ if(active){brush.globalAlpha=.62;brush.fillRect(0,y(v),w,2);brush.globalAlpha=1}
+ }
+ if(t-lastQuote>850&&!reduce.matches){
+ lastQuote=t;document.querySelectorAll('#ticker i').forEach((el,i)=>{let from=Number(el.dataset.price)||stocks[i][2],q=from*(1+(i%2?dir:-dir)*Math.random()*.003);el.dataset.price=q;el.textContent=(q>from?'▲ ':'▼ ')+q.toFixed(2);el.style.color=q>from?'#63e5ad':'#ff8aa2'})
+ }
+}
+setInterval(()=>{if(!document.hidden&&!reduce.matches)paintTape(performance.now())},60)
+window.addEventListener('resize',()=>paintTape(performance.now()))
+function strikeMenu(){
+ let t=performance.now();if(t-impact<550)return;impact=t
+ beep(95);feedback(hammer);if(reduce.matches)return
+ hammer.animate([{rotate:'0deg'},{rotate:'-24deg',offset:.32},{rotate:'13deg',offset:.54},{rotate:'-4deg',offset:.78},{rotate:'0deg'}],{duration:390,easing:'ease-in-out'})
+ setTimeout(()=>{
+ if($('landing').hidden)return
+ beep(64);dir=1;nextBar();barStart=performance.now()-900
+ const root=$('landing')
+ root.animate([{transform:'translateX(-5px) skewX(1deg)',filter:'drop-shadow(5px 0 #e14278)'},{transform:'translateX(5px)',filter:'drop-shadow(-4px 0 cyan)'},{transform:'none',filter:'none'}],160)
+ for(const [i,top] of [15,39,62].entries()){
+ let copy=$('hub').cloneNode(true),r=$('hub').getBoundingClientRect()
+ copy.inert=true;copy.setAttribute('aria-hidden','true')
+ copy.style.cssText='position:fixed;pointer-events:none;z-index:88;top:'+r.top+'px;left:'+r.left+'px;width:'+r.width+'px;height:'+r.height+'px;clip-path:inset('+top+'% 0 '+(92-top)+'% 0);filter:hue-rotate(95deg);background:#0c1725'
+ document.body.append(copy);let shift=i%2?22:-18
+ copy.animate([{translate:shift+'px 0'},{translate:-shift+'px 0'},{translate:'0 0'}],{duration:140,easing:'steps(3)'}).onfinish=()=>copy.remove()
+ }
+ },200)
+}
+hammer.onclick=strikeMenu
+hammer.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();strikeMenu()}}
+$('testBtn').onclick=()=>{$('toggle').click();beep(test?620:370)}
+let duel=false,duelStart,duelTick=0,players=[],timerId
+function initArena(){
+ players=[0,1].map(i=>({money:1e6,center:.28+.44*Math.random(),time:0,values:[1e6]}))
+ $('arena').innerHTML=players.map((a,i)=>'<div class="lane" style="--team:'+(i?'#7dd6ff':'#c1ff53')+'">PLAYER 0'+(i+1)+'<b>$1,000,000</b><svg viewBox="0 0 260 100" preserveAspectRatio="none"><polyline stroke="currentColor" fill="none" stroke-width="3" points="0,50 260,50"/></svg><output>準備就緒</output><button disabled><div class="rail"><em></em><i></i></div>敲盤　[ '+(i?'J':'F')+' ]</button></div>').join('')
+ document.querySelectorAll('.lane').forEach((el,i)=>{
+ let a=players[i];a.el=el;a.pad=el.querySelector('button');a.pad.onpointerdown=e=>{if(e.button===0){e.preventDefault();smash(i)}};a.pad.onclick=e=>{if(!e.detail&&!e.pointerType)smash(i)}
+ a.zone=el.querySelector('em');a.zone.style.left=(a.center-.22)*100+'%';a.pin=el.querySelector('i')
+ })
+ $('duelTime').textContent='30 秒';$('verdict').textContent='兩人各有 100 萬，收盤時資金較高者獲勝。';$('match').hidden=false
+}
+function graphDuel(){
+ let values=players.flatMap(a=>a.values),lo=Math.min(950000,...values)-20000,hi=Math.max(1050000,...values)+20000
+ players.forEach(a=>{a.el.querySelector('b').textContent='$'+fmt(a.money);a.el.querySelector('polyline').setAttribute('points',a.values.map((v,i)=>i*260/Math.max(8,a.values.length-1)+','+(hi-v)*100/(hi-lo)).join(' '))})
+}
+function duelFrame(){
+ if(!duel)return
+ let elapsed=performance.now()-duelStart
+ if(elapsed>=30000){
+ duel=false;let diff=players[0].money-players[1].money
+ $('duelTime').textContent='收盤';$('verdict').textContent=diff?'玩家 '+(diff>0?1:2)+' 勝出 · 領先 $'+fmt(Math.abs(diff)):'平手！再戰一局'
+ players.forEach(a=>a.pad.disabled=true);$('match').textContent='再戰一局';$('match').hidden=false;beep(710);return}
+ $('duelTime').textContent=Math.ceil((30000-elapsed)/1000)+' 秒'
+ while(duelTick<Math.floor(elapsed/1000)){duelTick++;let change=Math.random()<.5?-16000:10000;players.forEach(a=>{a.money=Math.max(0,a.money+change);a.values.push(a.money)});graphDuel()}
+ players.forEach((a,i)=>{a.point=1-Math.abs((elapsed/950+i)%2-1);a.pin.style.left='calc('+a.point*100+'% - 2px)'})
+ timerId=requestAnimationFrame(duelFrame)
+}
+function smash(i){
+ let t=performance.now(),a=players[i],b=players[1-i]
+ if(!duel||t-duelStart>=30000||t<a.time)return
+ let gap=Math.abs(a.point-a.center),gold=gap<.0704,hit=gap<.22
+ a.time=t+(hit?360:650);a.money=Math.max(0,a.money+(gold?40000:hit?20000:-10000))
+ a.el.querySelector('output').textContent=gold?'完美 +4萬 · 攻擊！':hit?'命中 +2萬':'失手 −1萬'
+ if(gold){b.money=Math.max(0,b.money-20000);b.el.querySelector('output').textContent='被攻擊 −2萬';feedback(b.el,'#ff7799')}
+ a.center=.23+Math.random()*.54;a.zone.style.left=(a.center-.22)*100+'%'
+ players.forEach(x=>{x.values.push(x.money);if(x.values.length>60)x.values.shift()});graphDuel();feedback(a.pad,gold?'#ffd850':hit?'#56faa1':'#ff7088');beep(gold?830:hit?460:160)
+}
+$('match').onclick=()=>{if(duel)return;initArena();duel=true;duelTick=0;duelStart=performance.now();$('match').hidden=true;$('verdict').textContent='瞄準金色，攻擊對手！';players.forEach(a=>a.pad.disabled=false);duelFrame()}
 let stage=0
 const tasks=[
  ['db','先買一股','現股是先買、後賣。現在股價 100 元，按下亮起的「買入」。'],
@@ -446,11 +555,11 @@ $('again').onclick=()=>teach(0)
 $('tryShort').onclick=()=>teach(3)
 function page(id){
  if(id==='guide'&&$('guide').hidden)teach(0)
- if(id==='landing')pendingShort=false
+ if(id==='landing'){pendingShort=false;requestAnimationFrame(paintTape)}
 
- if(id==='multi'&&!test)return;document.body.classList.toggle('onMenu',id==='landing');$('halo').style.opacity=0;if(id==='home')queueMicrotask(rescue)
+ if(id==='multi'&&!test)return;duel=false;cancelAnimationFrame(timerId);if(id==='multi')initArena();$('testBtn').textContent=test?'退出測試':'開啟測試';$('testBtn').setAttribute('aria-pressed',String(test));document.body.classList.toggle('onMenu',id==='landing');$('halo').style.opacity=0;if(id==='home')queueMicrotask(rescue)
  for(const name of ['landing','home','guide','multi','game'])$(name).hidden=name!==id
- $('party').disabled=!test;$('soon').textContent=test?'測試預覽 →':'尚未開放'
+ $('party').disabled=false;$('soon').textContent='同機雙人 β'
  $('menuStatus').textContent=test?'●　測試模式　/　TEST':'●　MARKET SMASH　/　03:00'
  $('lesson').textContent=label(keys[3])+' 買入、'+label(keys[4])+' 賣出、'+label(keys[0])+' 降低槓桿、'+label(keys[1])+' 提高槓桿、'+label(keys[2])+' 敲盤。按住 Shift 快調 '+stride+' 檔。手機可用盤中按鈕與拉桿。'
  window.scrollTo(0,0)
@@ -461,7 +570,7 @@ function page(id){
 }
 $('ticker').innerHTML=stocks.map(a=>'<span>'+a[1]+'<i>$'+a[2].toFixed(2)+'</i></span>').join('')
 $('solo').onclick=$('practice').onclick=()=>page('home')
-$('party').onclick=()=>page('multi')
+$('party').onclick=()=>{if(!test)$('toggle').click();page('multi')}
 $('how').onclick=()=>page('guide')
 $('options').onclick=()=>$('prefs').click()
 $('volume').onclick=()=>{$('sound').click();$('volume').textContent=$('sound').textContent}
@@ -479,4 +588,4 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  dot.animate([{transform:'scale(.5)'},{transform:'scale(2.5)',opacity:0}],350).onfinish=()=>dot.remove()
  })
 }
-document.querySelector('main').hidden=false;page('landing');$('fallback').remove();</script></html>
+document.querySelector('main').hidden=false;page('landing');$('fallback').remove();const mode=new URLSearchParams(location.search).get('mode');if(mode==='duel')$('party').click();if(mode==='test')$('toggle').click();</script></html>
