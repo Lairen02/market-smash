@@ -1,7 +1,7 @@
 <h1 align="center">📉 敲盤！ MARKET SMASH 🔨</h1>
 <p align="center"><strong>還在看著朋友躺著賺，自己的股票卻一路往下掉？</strong><br>給你三分鐘、一百萬遊戲幣，還有一把能把股價敲回去的槌子。</p>
 <p align="center"><a href="https://market-smash-ren.lairen0211.chatgpt.site/"><img alt="立即開盤，線上遊玩" src="https://img.shields.io/badge/▶_立即開盤-線上遊玩-c1ff53?style=for-the-badge&labelColor=151e30"></a></p>
-<p align="center">單人 180 秒　·　同機雙人每輪 10 分鐘　·　手機也能玩</p>
+<p align="center">單人 180 秒　·　跨裝置雙人每輪 10 分鐘　·　手機也能玩</p>
 
 [![主頁即時 K 線與錘子錯屏示範，點圖開玩](media/menu.gif)](https://market-smash-ren.lairen0211.chatgpt.site/)
 
@@ -57,7 +57,15 @@
 - **我重生了我負債千億**　累計破產 10 次。
 - **搏一搏把單車變寶馬**　單次股價變動或敲擊獲利至少 1,000 萬。
 
-## 雙人敲盤｜同機測試
+## 雙人敲盤｜跨裝置連線
+
+1. 房主點 [建立房間](https://market-smash-ren.lairen0211.chatgpt.site/?mode=duel)，在大廳按「建立房間」，把邀請連結或 10 碼房號分享給朋友。
+2. 朋友在另一台手機或電腦開啟連結，按「加入房間」。房主按「開始對戰」。
+3. 兩人各自選擇盤面，點主圖、判定條或按空白鍵出手。切到對手的盤進攻，點右上小盤回防。伺服器會同步資產，雙方可以同時進攻。
+
+重新整理後，在原分頁按「加入房間」可接回原座位。斷線期間計時繼續，按「離開」則結束對戰。房號請只分享給對手。
+
+### 同機模式示範
 
 [![雙人實機對戰，點圖挑戰朋友](media/duel.gif)](https://market-smash-ren.lairen0211.chatgpt.site/?mode=duel)
 
@@ -82,6 +90,8 @@
 </details>
 
 ## 本機執行
+
+離線版提供單人及同機對戰。跨裝置連線請使用上方公開網站。自行部署時，執行 `node build-worker.mjs` 產生 Worker 入口，綁定名為 DB 的 D1 資料庫並套用 [房間結構](0000_rooms.sql)。
 
 下載並用桌面瀏覽器開啟 [index.html](./index.html)，或在專案目錄執行 `python -m http.server 8000` 後開啟 `http://localhost:8000`。無需建置。遊戲使用 Canvas 繪圖，主選單動效採用 [Motion](https://github.com/motiondivision/motion) 15.0.3，MIT 授權聲明隨程式附於 HTML。
 
