@@ -22,7 +22,7 @@ input{width:145px}#lev{display:flex;gap:6px}#lev button{padding:10px 14px}label 
 .pulseDot{position:fixed;z-index:21;pointer-events:none;width:12px;height:12px;border:1px solid var(--l);box-shadow:0 0 9px #bdff55;border-radius:50%}
 @media(max-width:760px){#hub{grid-template-columns:1fr;gap:24px;padding:14px 2% 26px;min-height:0}#hero{text-align:center}#hero svg{width:min(87%,330px);max-height:20svh}#hero h1{font-size:clamp(64px,10svh,99px);margin-bottom:12px}#hero p{font-size:14px}#hub nav{gap:12px}#hub nav button{font-size:18px;padding:14px 16px}#ticker{font-size:11px}#ticker i{display:block;margin:5px 0}#guide .box{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.001s!important}#halo{display:none}}
-body:not(.onMenu) #halo,body:not(.onMenu) .pulseDot,body:has(dialog[open]) #halo{display:none}.pulseDot{opacity:.45}#game #news[hidden]{display:block!important;visibility:hidden}#rescue p{line-height:1.8;font-size:17px}</style>
+body:not(.onMenu) #halo,body:not(.onMenu) .pulseDot,body:has(dialog[open]) #halo{display:none}.pulseDot{opacity:.45}#game #news[hidden]{display:block!important;visibility:hidden}#rescue p{line-height:1.8;font-size:17px}#shortStart,.test #sell:not(:disabled){background:#ff8ba4;color:#291122;border-color:#ff8ba4}#shortHelp{color:#ffb7c8;line-height:1.6}#game.short #pos{color:#ff9fbc}#game.short #buy{background:#7ae6ff;box-shadow:0 4px #33718e}#game.short #q{border-color:#ff8ba4} .test #trade button{padding-inline:6px;font-size:16px} @media(max-width:760px){#shortStart{width:100%;padding:13px}} </style>
 <aside id="fallback" class="box" style="max-width:500px;margin:12vh auto;line-height:1.8"><strong>MARKET SMASH</strong><h2>敲盤！遊戲尚未啟動</h2><p>檔案預覽可能無法執行遊戲。請先下載，若是 ZIP 檔，請先解壓縮。</p><p>在手機「我的檔案」找到下載的 HTML，選擇「開啟方式」→ Chrome。請確認瀏覽器允許 JavaScript。</p><i>看到四檔股票就可以開始了。</i></aside><main hidden><header><strong><i>▰▰</i> MARKET SMASH</strong><div><button id="prefs">設定</button> <button id="ach">成就</button> <button id="sound">音效 開</button> <button id="rank">♛ 排行榜</button></div></header>
 
 <div id="landing"><div id="hub"><div id="hero"><svg viewBox="0 0 510 220" fill="none"><defs><pattern id="introGrid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#93baff22"/></pattern><linearGradient id="introLine"><stop stop-color="#c1ff53" stop-opacity="0"/><stop offset="1" stop-color="#c1ff53"/></linearGradient></defs><path fill="url(#introGrid)" d="M0 15h510v190H0z"/><path d="M0 132L80 98 115 150 149 132 181 175 218 150 266 185 331 99 366 122 450 37M408 42L454 32 452 77" stroke="url(#introLine)" stroke-width="9" stroke-linejoin="round"/>
@@ -43,8 +43,8 @@ body:not(.onMenu) #halo,body:not(.onMenu) .pulseDot,body:has(dialog[open]) #halo
 <svg viewBox="0 0 510 220" fill="none"><defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#93baff22"/></pattern><linearGradient id="s"><stop stop-color="#c1ff53" stop-opacity="0"/><stop offset="1" stop-color="#c1ff53"/></linearGradient></defs><path fill="url(#grid)" d="M0 15h510v190H0z"/><path d="M0 132L80 98 115 150 149 132 181 175 218 150 266 185 331 99 366 122 450 37M408 42L454 32 452 77" stroke="url(#s)" stroke-width="9" stroke-linejoin="round"/>
 <g transform="translate(247 120) rotate(-32)" stroke="#080f1b" stroke-width="5"><animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 -10;0 0" dur="3s" repeatCount="indefinite"/><rect x="-179" y="-14" width="170" height="28" rx="7" fill="#8496c8"/><path d="M-166 -12v24m15 -24v24m15 -24v24m15 -24v24m15 -24v24"/><rect x="-51" y="-73" width="108" height="132" rx="15" fill="#689133"/><rect x="-53" y="-79" width="95" height="127" rx="13" fill="#c1ff53"/><path d="M-51 -54H41M-51 23H41"/><path fill="#101823" stroke="none" d="M-10 -44H13L-3 -19H15L-18 14 -9 -10H-26Z"/></g><path stroke="#fff" stroke-width="4" d="M232 180l-30 -4m38 15 -16 12m62 -21 27 4m-34 6 14 17"/></svg></section>
 <div class="row"><h2>選擇標的</h2><small>虛構行情 · 風險由低到高</small></div><div id="cards"></div>
-<div class="box row wrap"><label><small>玩家暱稱</small><input id="nick" maxlength="10" placeholder="匿名玩家"></label><button class="go" id="start">開盤買入　→</button></div>
-<p id="risk"></p><small>模擬遊戲 ｜ 預警時可賣出避險，跌後買回才能救市。平穩期敲 6 下凍結 3 秒。跌至開盤價 5% 時公司破產，持股歸零，空手保留現金。收盤依總資產排名。</small></div>
+<div class="box row wrap"><label><small>玩家暱稱</small><input id="nick" maxlength="10" placeholder="匿名玩家"></label><button id="shortStart" hidden>開盤做空　↘</button><button class="go" id="start">開盤買入　→</button></div>
+<p id="shortHelp" hidden>做空測試 ｜ 跌了賺、漲了賠。持空時可敲低上漲的股價，買回平倉後才能換方向。收盤自動結算。</p><p id="risk"></p><small>模擬遊戲 ｜ 預警時可賣出避險，跌後買回才能救市。平穩期敲 6 下凍結 3 秒。跌至開盤價 5% 時公司破產，持股歸零，空手保留現金。收盤依總資產排名。</small></div>
 <div id="game" hidden><div class="row"><h2 id="title"></h2><span id="time"></span></div><progress max="180" id="bar"></progress>
 <div class="box"><div class="row"><div><small><span id="mode">總資產</span> NT$</small><div class="big" id="amt"></div></div><div><small>本局損益</small><div class="big" id="gain"></div></div><div><small>成交價</small><div class="big" id="price"></div></div></div>
 <div id="news" hidden></div><div id="plot"><canvas id="chart"></canvas><div id="tip"></div></div>
@@ -105,36 +105,54 @@ $('plus').onclick=()=>gear(levels.indexOf(L)+1)
 function roll(){center=.21+.58*Math.random();phase=Math.random()*2;started=now();$('zone').style.left=(center*100-20)+'%';aim()}
 function aim(){point=1-Math.abs((phase+Math.max(0,now()-started)/1050)%2-1);$('pin').style.left='calc('+point*100+'% - 2px)'}
 function candle(){return {o:p,h:p,l:p,c:p}}
-function equity(){return Math.max(0,entry?cash*(1+L*(p/entry-1)):cash)}
-function update(){let a=Math.round(equity());$('amt').textContent=fmt(a);$('gain').textContent=(a>=base?'+':'')+fmt(a-base);$('gain').style.color=a>=base?'var(--l)':'var(--p)';$('price').textContent=p.toFixed(2);$('buy').disabled=!!entry;$('sell').disabled=!entry;$('pos').textContent=entry?'持有中 · 買價 '+entry.toFixed(2):'空手 · 等待買入';$('info').textContent=L+'× 槓桿　成功敲擊 '+hits+' 次';statusUI()}
+let short=false,ceiling=0,span=0
+function goal(){return short?ceiling:target}
+function equity(){return Math.max(0,entry?cash*(1+(short?-1:1)*L*(p/entry-1)):cash)}
+function tradeUI(){
+ $('game').classList.toggle('short',short)
+ $('buy').textContent=short?'買回平倉':test?'買入做多':'全額買入'
+ $('sell').textContent=short?'空單持有中':test&&!entry?'賣出做空':'全數賣出'
+ if(!test) $('keysHint').textContent=label(keys[3])+' 買入 / '+label(keys[4])+' 賣出　·　'+label(keys[0])+' 減 / '+label(keys[1])+' 加　Shift 快調 '+stride+' 檔　·　'+label(keys[2])+' 敲盤';else $('keysHint').textContent=label(keys[3])+(short?' 回補':' 買入')+' / '+label(keys[4])+(entry?' 賣出':' 做空')+'　·　'+label(keys[0])+' 減 / '+label(keys[1])+' 加　·　'+label(keys[2])+' 敲盤'
+ if(short)$('keysHint').textContent=label(keys[3])+' 回補　·　'+label(keys[0])+' 減 / '+label(keys[1])+' 加　·　'+label(keys[2])+' 往下敲'
+ $('game').lastElementChild.textContent=short?'空單測試 ｜ 跌賺漲賠。上漲時敲回黃線，買回平倉可鎖定損益。價格上漲也可能讓你破產。':normalHelp
+}
+const normalHelp=$('game').lastElementChild.textContent
+function update(){tradeUI();let a=Math.round(equity());$('amt').textContent=fmt(a);$('gain').textContent=(a>=base?'+':'')+fmt(a-base);$('gain').style.color=a>=base?'var(--l)':'var(--p)';$('price').textContent=p.toFixed(2);$('buy').disabled=!!entry;$('sell').disabled=!entry;$('pos').textContent=entry?(short?'空單 · 基準 ':test?'多單 · 基準 ':'持有中 · 買價 ')+entry.toFixed(2):test?'空手 · 可做多或做空':'空手 · 等待買入';$('info').textContent=L+'× 槓桿　成功敲擊 '+hits+' 次';statusUI()}
 let target=0,nextShock,wrong,until,panic,failed,news,fx=[],burst=false,paused=false
 function now(){return performance.now()-startAt}
 function statusUI(){
 let frozen=until>now(),alert=nextShock-tick<=2&&!target
 for(let id of ['slider','minus','plus'])$(id).disabled=frozen
-let active=target&&entry&&!frozen
+let active=goal()&&entry&&!frozen
 if(active)aim()
 $('track').style.opacity=active?1:.28
 let remain=ready-now()
-let result=remain>0?grade+' '+(remain/1000).toFixed(2)+'s':now()<lastResult?grade:active?'點擊敲盤':'等待救市'
+let result=remain>0?grade+' '+(remain/1000).toFixed(2)+'s':now()<lastResult?grade:active?'點擊敲盤':short?'等待上漲':'等待救市'
 if($('res').textContent!==result)$('res').textContent=result
 let msg=frozen?'❄ 凍結 '+((until-now())/1000).toFixed(1)+' 秒 · 禁止交易與敲擊':target?(entry?'連敲救市 ↑ 目標 '+target.toFixed(2):'空手避險中 · 買入才能救市'):alert?'⚠ 異常訊號 · 可賣出避險':'平穩期 · 誤敲 '+wrong+'/6'
+if(!frozen&&short)msg=ceiling?'敲低股價 ↓ 目標 '+ceiling.toFixed(2):'空單 · 等上漲再敲'
+if(!frozen&&test&&!entry)msg='空手 · 買入做多或賣出做空'
 if($('tip').textContent!==msg)$('tip').textContent=msg
 $('tip').style.color=frozen?'#88ddff':target||alert?'#ff8799':'#c1ff53'
-$('buy').disabled=frozen||!!entry;$('sell').disabled=frozen||!entry
+$('buy').disabled=frozen||!!entry&&!short;$('sell').disabled=frozen||short||(!test&&!entry)
 $('news').hidden=!target&&!alert
 let notice=target?news+' ｜ 距清算尚餘 '+Math.max(0,(100-stocks[ix][2]*5/p)).toFixed(1)+'%':alert?'⚠ 市場異動 · '+(nextShock-tick)+' 秒後衝擊':''
 if($('news').textContent!==notice)$('news').textContent=notice;cv.style.filter=frozen?'hue-rotate(105deg) brightness(1.3)':''
 }
 function move(v,smash=false){
 let before=equity(),old=p;p=+v.toFixed(2);let bar=bars[bars.length-1];bar.h=Math.max(bar.h,p);bar.l=Math.min(bar.l,p);bar.c=p
+if(short){
+ if(!ceiling&&p>old){ceiling=old;span=wrong=0;roll()}
+ if(ceiling&&p<=ceiling){ceiling=span=0}
+ if(ceiling)span=Math.max(span,p-ceiling)
+}
 if(p<=stocks[ix][2]*.1)deep=true
 if(deep&&smash&&p>=stocks[ix][2])earn(0)
 if(target)maximum=Math.max(maximum,target-p)
 let delta=Math.round(equity())-Math.round(before);if(delta>=1e7)earn(3)
 if(delta)fx.push(delta)
 burst=burst||smash||p<old*.97
-if(p<=stocks[ix][2]*.05){failed=true;if(entry)cash=0;entry=0;finish();return}
+if(p<=stocks[ix][2]*.05){failed=true;if(entry)cash=short?equity():0;entry=0;finish();return}
 if(equity()<.5){finish();return}
 update()
 }
@@ -177,7 +195,7 @@ function save(){
  try{localStorage.smashWallet=JSON.stringify(real);localStorage.smashKeys=JSON.stringify(keys);localStorage.smashStride=stride}catch{toast('此瀏覽器無法保存進度')}
  lobby()
 }
-function lobby(){
+function lobby(){ $('shortHelp').hidden=$('shortStart').hidden=!test;
  let w=wallet()
  document.body.classList.toggle('test',test)
  $('balance').textContent=(test?'測試 · ':'')+'當前資金 NT$ '+fmt(w.money)
@@ -212,32 +230,46 @@ function lab(){
 }
 $('toggle').onclick=()=>{
  if(run&&!confirm('放棄本局並切換模式？本局不結算。'))return
- run=false;test=!test;page('landing');$('calm').checked=false;lobby();$('lab').close()
+ run=false;short=false;ceiling=span=0;test=!test;page('landing');$('calm').checked=false;lobby();$('lab').close()
 }
 $('fresh').onclick=()=>{demo={money:1e6,failures:0};lobby();$('lab').close()}
 $('crash').onclick=()=>{if(run&&test){$('calm').checked=false;nextShock=tick;market();$('lab').close()}}
 $('rise').onclick=()=>{if(run&&test){recover();$('lab').close()}}
 $('broke').onclick=()=>{if(run&&test){cash=0;finish()}}
 save();bindings()
-$('start').onclick=()=>{base=wallet().money;if(!base)return;calmUntil=good=tail=0;player=$('nick').value.trim()||'匿名玩家';page('game');$('title').textContent=stocks[ix][0]+' / '+stocks[ix][1];cash=base;entry=p=visibleP=stocks[ix][2];bars=[candle()];L=peak=1;$('mult').textContent='1×';$('slider').value=0;ready=lastResult=maximum=0;crisis=deep=false;nextShock=10+Math.floor(Math.random()*6);target=wrong=until=panic=0;failed=burst=false;fx=[];tick=hits=trend=fall=0;window.scrollTo(0,0);run=true;startAt=performance.now();beep(500);update();frame()}
+$('shortStart').onclick=()=>{if(test&&!run)openRound(true)}
+$('start').onclick=()=>openRound(false)
+function openRound(asShort){short=test&&asShort;ceiling=span=0;base=wallet().money;if(!base)return;calmUntil=good=tail=0;player=$('nick').value.trim()||'匿名玩家';page('game');$('title').textContent=stocks[ix][0]+' / '+stocks[ix][1];cash=base;entry=p=visibleP=stocks[ix][2];bars=[candle()];L=peak=1;$('mult').textContent='1×';$('slider').value=0;ready=lastResult=maximum=0;crisis=deep=false;nextShock=10+Math.floor(Math.random()*6);target=wrong=until=panic=0;failed=burst=false;fx=[];tick=hits=trend=fall=0;window.scrollTo(0,0);run=true;startAt=performance.now();beep(500);update();frame()}
 function sync(){if(!run)return false;let elapsed=Math.min(180,Math.floor((performance.now()-startAt)/1000))
 while(tick<elapsed){tick++;bars.push(candle());if(tick*1000>=until)market();else nextShock++;if(!run)return false}
 statusUI()
 if(elapsed>=180){finish();return false}
 let t=180-elapsed;$('time').textContent='0'+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');$('bar').value=t;return true}
-$('sell').onclick=()=>{if(sync()&&now()>=until&&entry){cash=equity();entry=0;beep(290);toast('已賣出　$'+fmt(cash));update()}}
-$('buy').onclick=()=>{if(sync()&&now()>=until&&!entry){entry=p;peak=Math.max(peak,L);if(L===500)earn(1);beep(530);toast('已買入　$'+p.toFixed(2));update()}}
+function order(selling){
+ if(!sync()||now()<until)return
+ if(entry){
+  if(selling===short)return
+  cash=equity();toast((short?'已回補':'已賣出')+'　$'+fmt(cash));entry=0;short=false;beep(290)
+ }else{
+  if(selling&&!test)return
+  short=selling;entry=p;peak=Math.max(peak,L);if(L===500)earn(1)
+  toast((short?'已做空':'已買入')+'　$'+p.toFixed(2));beep(530)
+ }
+ ceiling=span=0;update()
+}
+$('sell').onclick=()=>order(true)
+$('buy').onclick=()=>order(false)
 const cv=$('chart'),ctx=cv.getContext('2d')
 function hit(e){
 if(e.button>0||!sync()||now()<until||now()<ready)return
-if(!target){if(++wrong>=6){wrong=0;until=now()+3000;beep(105)}else beep(190);statusUI();return}
+if(!goal()){if(++wrong>=6){wrong=0;until=now()+3000;beep(105)}else beep(190);statusUI();return}
 if(!entry){toast('先買入才能敲擊');return}
 let dist=Math.abs(point-center),gold=dist<=.052,green=dist<=.20
 grade=gold?'完美 +20%':green?'命中 +10%':'擦邊 +3%'
 ready=now()+(gold?0:green?100:500);lastResult=now()+450
-let v=Math.min(target,p+Math.max(.01,maximum*(gold?.20:green?.1:.03)))
+let amount=Math.max(.01,(short?span:maximum)*(gold?.20:green?.1:.03));let v=short?Math.max(ceiling,p-amount):Math.min(target,p+amount)
 hits++;beep(gold?930:green?560:210)
-if(v>=target-.005){v=target;settle()}
+if(!short&&v>=target-.005){v=target;settle()}
 move(v,true);roll()
 if(gold){beep(1240);$('plot').animate([{boxShadow:'inset 0 0 75px #ffcd36',filter:'brightness(1.8)'},{filter:'none',boxShadow:'none'}],320)}
 cv.animate([{translate:'0 '+(gold?9:3)+'px'},{translate:'0 -3px'},{translate:'0 0'}],160)}
@@ -269,7 +301,7 @@ cv.onpointerdown=hit;document.onkeydown=e=>{
 }
 function frame(){if(!sync())return;requestAnimationFrame(frame);let w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h)
 let count=w<500?25:52, data=bars.slice(-count),step=(w-78)/count
-let hi=Math.max(target,...data.map(b=>b.h)),lo=Math.min(...data.map(b=>b.l)),pad=Math.max(.002*p,(hi-lo)*.12)
+let hi=Math.max(goal(),...data.map(b=>b.h)),lo=Math.min(goal()||p,...data.map(b=>b.l)),pad=Math.max(.002*p,(hi-lo)*.12)
 hi+=pad;lo-=pad
 let y=v=>22+(hi-v)/(hi-lo)*(h-77),x=i=>9+(i+.5)*step
 function line(a,b,c,d,color){ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()}
@@ -279,12 +311,12 @@ data.forEach((b,i)=>{let X=x(i),time=bars.length-data.length+i
 if(time%(count===25?5:10)===0){line(X,16,X,h-49,'#1d2a3c');ctx.fillStyle='#8a9bb4';ctx.fillText(time+'s',X-6,h-36)}
 let c=b.c>b.o?'#50e5a1':b.c<b.o?'#ff657d':'#afbdd1'
 line(X,y(b.h),X,y(b.l),c);ctx.fillStyle=c;ctx.fillRect(X-step*.32,Math.min(y(b.o),y(b.c)),step*.64,Math.max(1.5,Math.abs(y(b.o)-y(b.c))))})
-ctx.setLineDash([4,4]);for(let [v,c] of [[entry,'#7ea6ff'],[target,'#ffc747']])if(v>=lo&&v<=hi)line(0,y(v),w-65,y(v),c)
+ctx.setLineDash([4,4]);for(let [v,c] of [[entry,'#7ea6ff'],[goal(),'#ffc747']])if(v>=lo&&v<=hi)line(0,y(v),w-65,y(v),c)
 ctx.setLineDash([]);let X=x(data.length-1)
 ctx.fillStyle='#ecf4ff';ctx.fillText('1s  O '+data[data.length-1].o.toFixed(2)+'  H '+data[data.length-1].h.toFixed(2)+'  L '+data[data.length-1].l.toFixed(2)+'  C '+p.toFixed(2),6,12)
 ctx.beginPath();ctx.arc(X,y(p),3,0,7);ctx.fill()
 if(fx.length||burst)effects(X,y(p),w,h)}
-function finish(){run=false;document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('board').close();let score=Math.round(equity()),rec={player,score,stock:stocks[ix][0],L:peak,hits};if(score===0)grant(wallet());else wallet().money=score;save();if(!test)ranks.push(rec);ranks.sort((a,b)=>b.score-a.score);let n=ranks.indexOf(rec)+1;try{localStorage.setItem(key,JSON.stringify(ranks))}catch{toast('無法儲存，排名僅本頁有效')}
+function finish(){run=false;document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('board').close();let score=Math.round(equity());short=false;ceiling=span=0;let rec={player,score,stock:stocks[ix][0],L:peak,hits};if(score===0)grant(wallet());else wallet().money=score;save();if(!test)ranks.push(rec);ranks.sort((a,b)=>b.score-a.score);let n=ranks.indexOf(rec)+1;try{localStorage.setItem(key,JSON.stringify(ranks))}catch{toast('無法儲存，排名僅本頁有效')}
 page('home');beep(score>=base?650:180);show((failed?'公司破產清算':score?'收盤':'資產歸零')+(test?' · 測試局不排名':' · 第 '+n+' 名'),'<div class="big">NT$ '+fmt(score)+'</div><p>起始資金 '+fmt(base)+'　損益 '+(score>=base?'+':'')+fmt(score-base)+'<br>'+rec.stock+' · 最高 '+peak+'× · 敲擊 '+hits+' 次</p>',rec)}
 function show(title,html,current){$('heading').textContent=title;$('summary').innerHTML=html;$('list').textContent=ranks.length?'':'完成第一局後就會出現紀錄。';ranks.slice(0,10).forEach((r,j)=>{let el=document.createElement('div');el.className='row';el.innerHTML='<div><b></b><br><small></small></div><em></em>';el.querySelector('b').textContent=(j+1)+'. '+r.player+(r===current?' ← 本局':'');el.querySelector('small').textContent=r.stock+' · '+r.L+'×';el.lastChild.textContent='$'+fmt(r.score);$('list').append(el)});$('board').showModal()}
 $('rank').onclick=()=>show('歷史紀錄',run?'<p>交易時間持續倒數中</p>':'');$('closeBtn').onclick=()=>$('board').close()
