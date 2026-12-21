@@ -42,7 +42,7 @@ summary{cursor:pointer;color:#c5d2e7}#advanced{margin:8px 0 12px;font-size:14px}
 @media(prefers-reduced-motion:reduce){#tape svg,#demoQ:not(:disabled) i{animation:none!important}}
 #payout{display:flex;justify-content:space-between;gap:5px;padding:7px 10px;background:#0b1723;border-radius:8px;margin-top:8px;font-size:14px;font-variant-numeric:tabular-nums}#strike{color:#ffdc65}#net{font-weight:700}#payout span{text-align:right}@media(max-width:600px){#payout{font-size:11px;padding:6px 4px;flex-wrap:wrap}} #spread{color:#adc0d7;font-size:13px;margin-top:6px;line-height:1.5;font-variant-numeric:tabular-nums}#spread b{color:#e8efff}#estimate{letter-spacing:0}@media(max-width:480px){#spread{font-size:11px}#game #mode,#estimate{font-size:11px}}#gear{gap:8px}#gear span{font-size:13px}#gear #slider{touch-action:pan-y;height:36px;cursor:pointer}#gear #mult{min-width:46px}#gear button{min-width:42px;min-height:40px}#advanced{margin:3px 0}#keysHint{margin:0}
 #landing #tape{width:100vw;height:100vh;inset:0;border-radius:0;background:none;opacity:.32}
-#hammer{cursor:pointer;touch-action:manipulation;outline-offset:3px}
+#hammer:focus:not(:focus-visible){outline:none}#hammer{box-shadow:none;-webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation;outline-offset:3px}
 #hub #testBtn{width:auto;padding:7px 11px;font-size:13px;color:#9fe2ff;background:#112736;box-shadow:none;border:1px solid #35607a}
 #hub #testBtn[aria-pressed=true]{color:#ffd96c;border-color:#ffcf69}
 #menuStatus{font:12px monospace}#arena{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -84,8 +84,8 @@ summary{cursor:pointer;color:#c5d2e7}#advanced{margin:8px 0 12px;font-size:14px}
 <details class="box"><summary>快捷鍵與進階規則</summary><p id="lesson"></p><p>平穩期誤敲 6 次會凍結 3 秒。紅、綠、金分別回補這段最大跌幅的 3%、10%、20%。</p><p>新手先用 1 倍。槓桿會放大損益，成交後鎖定。權益降到初始保證金一半時強制平倉。持倉時本金不變，預估損益會隨市場變動。平倉、強平或收盤後才更新本金。收盤資金帶到下一局，歸零後補回 100 萬。</p></details></div>
 <div id="multi" hidden>
 <div id="roomPick"><button class="back">← 主頁</button><h2>雙人敲盤</h2><div class="box"><small>ONLINE　｜　每輪 10 分鐘</small><h2>與朋友連線</h2>
-<button id="hostRoom" class="go">建立房間 ↗</button><p>收到朋友的房號？</p>
-<div class="row"><input id="roomCode" aria-label="房號" placeholder="輸入 10 碼房號" maxlength="10" autocomplete="off"><button id="joinRoom">加入房間</button></div><p id="notice" role="status"></p></div>
+<p>建立房號</p><div class="row"><input id="newRoom" aria-label="自訂房號" maxlength="10" autocomplete="off" placeholder="留空隨機產生"><button id="hostRoom" style="background:var(--l);color:#101922">建立房間</button></div><p>加入房號</p>
+<div class="row"><input id="roomCode" aria-label="房號" placeholder="輸入朋友的房號" maxlength="10" autocomplete="off"><button id="joinRoom">加入房間</button></div><p id="notice" role="status"></p></div>
 <button id="localMode">共用一台裝置遊玩 →</button></div>
 <div id="battle" hidden><div id="roomLine" hidden><div class="row"><b id="roomID"></b><button id="copyRoom">複製邀請</button><button id="leaveRoom">離開</button></div></div>
 <div class="row"><button class="back">← 主頁</button><b id="day"></b><b id="duelTime"></b></div><progress id="sessionBar" max="600"></progress>
@@ -401,7 +401,7 @@ cv.onpointerdown=hit;document.onkeydown=e=>{
  if(!/^(Key[A-Z]|Digit[0-9]|Space|Arrow(Left|Right|Up|Down)|Minus|Equal|Numpad[0-9])$/.test(e.code))return
  let old=keys.indexOf(e.code);if(old>=0)keys[old]=keys[listen];keys[listen]=e.code;listen=-1;bindings();save();return
  }
- if(e.target.id==='roomCode'||e.target.id==='nick'||document.querySelector('dialog[open]'))return
+ if(e.target.id==='newRoom'||e.target.id==='roomCode'||e.target.id==='nick'||document.querySelector('dialog[open]'))return
 if(duel){if(online&&e.code==='Space'){e.preventDefault();if(!e.repeat)netHit();return}if(e.code==='Digit1'||e.code==='Digit2')switchStock(Number(e.code.at(-1))-1);if(['KeyF','KeyJ'].includes(e.code)){e.preventDefault();if(!e.repeat)smash(e.code==='KeyF'?0:1)}return}
  if(!e.repeat&&/^Key/.test(e.code)){seq=(seq+e.code.slice(3)).slice(-6);if(seq.endsWith('LAIRE')||seq.endsWith('LA'))return;if(seq==='LAIREN'){seq='';lab();return}}
  if(!run)return
@@ -448,7 +448,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 
 
 const tape=$('tape'),brush=tape.getContext('2d'), hammer=$('hammer')
-let series=[],mid=100,dir=1,beat=0,lastPaint=-1e5,impact=-1000
+let series=[],mid=100,dir=1,beat=0,lastPaint=-1e5,impact=-3000
 function nextBar(){
  let open=mid
  if(beat%8===0||Math.random()<.17)dir=-dir
@@ -459,10 +459,21 @@ function nextBar(){
  beat++
 }
 for(let i=0;i<68;i++)nextBar()
-let barStart=performance.now(),lastQuote=0
+let launch=null;let barStart=performance.now(),lastQuote=0
 function paintTape(t){
  if($('landing').hidden)return
- if(!reduce.matches&&t-barStart>1750){nextBar();barStart=t}
+ if(launch){
+ let age=t-launch.start
+ while(launch.n<24&&age>=(launch.n<9?launch.n*48:480+(launch.n-9)*85)){
+ let n=++launch.n,open=mid,base=launch.base
+ mid=n<=9?base+(122-base)*(1-Math.pow(1-n/9,1.7)):122-(122-base+2)*Math.pow((n-9)/15,.8)
+ mid+=n===24?0:Math.sin(n*2.5)*1.2
+ series.push({open,close:mid,high:Math.max(open,mid)+.8,low:Math.min(open,mid)-.8});series.shift()
+ }
+ barStart=t-1750
+ if(launch.n===24){launch=null;dir=-1}
+ }
+ else if(!reduce.matches&&t-barStart>1750){nextBar();barStart=t}
  let w=innerWidth,h=innerHeight,d=Math.min(2,devicePixelRatio)
  if(tape.width!==Math.round(w*d)||tape.height!==Math.round(h*d)){tape.width=Math.round(w*d);tape.height=Math.round(h*d)}
  brush.setTransform(d,0,0,d,0,0);brush.clearRect(0,0,w,h)
@@ -483,21 +494,33 @@ function paintTape(t){
 setInterval(()=>{if(!document.hidden&&!reduce.matches)paintTape(performance.now())},60)
 window.addEventListener('resize',()=>paintTape(performance.now()))
 function strikeMenu(){
- let t=performance.now();if(t-impact<550)return;impact=t
- beep(95);feedback(hammer);if(reduce.matches)return
+ let t=performance.now();if(t-impact<1930)return;impact=t
+ beep(95);if(reduce.matches)return
  hammer.animate([{rotate:'0deg'},{rotate:'-24deg',offset:.32},{rotate:'13deg',offset:.54},{rotate:'-4deg',offset:.78},{rotate:'0deg'}],{duration:390,easing:'ease-in-out'})
  setTimeout(()=>{
  if($('landing').hidden)return
- beep(64);dir=1;nextBar();barStart=performance.now()-900
- const root=$('landing')
- root.animate([{transform:'translateX(-5px) skewX(1deg)',filter:'drop-shadow(5px 0 #e14278)'},{transform:'translateX(5px)',filter:'drop-shadow(-4px 0 cyan)'},{transform:'none',filter:'none'}],160)
- for(const [i,top] of [15,39,62].entries()){
- let copy=$('hub').cloneNode(true),r=$('hub').getBoundingClientRect()
- copy.inert=true;copy.setAttribute('aria-hidden','true')
- copy.style.cssText='position:fixed;pointer-events:none;z-index:88;top:'+r.top+'px;left:'+r.left+'px;width:'+r.width+'px;height:'+r.height+'px;clip-path:inset('+top+'% 0 '+(92-top)+'% 0);filter:hue-rotate(95deg);background:#0c1725'
- document.body.append(copy);let shift=i%2?22:-18
- copy.animate([{translate:shift+'px 0'},{translate:-shift+'px 0'},{translate:'0 0'}],{duration:140,easing:'steps(3)'}).onfinish=()=>copy.remove()
+ beep(64);launch={start:performance.now(),base:mid,n:0}
+ tape.animate([{opacity:.85},{opacity:.95,offset:.29},{opacity:.55,offset:.85},{}],1800)
+ const hub=$('hub'),r=hub.getBoundingClientRect()
+ hub.animate([{filter:'drop-shadow(-7px 0 #ff003c) drop-shadow(6px 0 #00dfff)',transform:'translateX(-5px) skewX(-1deg)'},{filter:'drop-shadow(5px 0 #f04) drop-shadow(-5px 0 #00efff)',transform:'translateX(4px)'},{filter:'none',transform:'none'}],{duration:240,easing:'steps(5)'})
+ const layer=document.createElement('div')
+ layer.style.cssText='position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:88;mix-blend-mode:screen'
+ layer.inert=true;layer.setAttribute('aria-hidden','true');document.body.append(layer)
+ for(let [channel,tint] of ['#ff003c','#00ff90','#007aff'].entries()){
+ let copy=hub.cloneNode(true),side=[-1,.38,1][channel]
+ copy.style.cssText='position:absolute;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;margin:0;pointer-events:none;mix-blend-mode:screen;filter:brightness(0) drop-shadow(0 0 0 '+tint+')'
+ layer.append(copy)
+ let frames=Array.from({length:9},(_,n)=>{
+ let points=[]
+ for(let j=0;j<15;j++){
+ let y=j*6.7+Math.random()*4,h=2+Math.random()*3
+ points.push('0 '+y+'%','100% '+y+'%','100% '+(y+h)+'%','0 '+(y+h)+'%')
  }
+ return {clipPath:'polygon('+points.join(',')+')',transform:'translate('+(side*(n%2?-1:1)*(22-n*2))+'px,'+(channel-1)+'px)',opacity:(1-n/8)*.95}
+ })
+ copy.animate(frames,{duration:390,easing:'steps(8)',fill:'both'})
+ }
+ setTimeout(()=>layer.remove(),410)
  },200)
 }
 hammer.onclick=strikeMenu
@@ -525,12 +548,12 @@ function dropNet(){
  clearTimeout(poller);netEpoch++;online=duel=sending=false;room='';ver=-1;stamp=lastSync=0;painted='';netState=null
  cancelAnimationFrame(timerId);$('arena').style.display='';$('roomLine').hidden=true
 }
-function rooms(){
- dropNet();$('roomPick').hidden=false;$('battle').hidden=true;$('notice').textContent='兩台裝置各開一個頁面，房主建立後分享房號。'
+window.addEventListener('hashchange',()=>{if(!online&&!$('roomPick').hidden)$('roomCode').value=new URLSearchParams(location.hash.slice(1)).get('room')||''});function rooms(){
+ dropNet();$('roomPick').hidden=false;$('battle').hidden=true;$('notice').textContent='房號可用 4～10 碼英文字母或數字。留空會自動產生。'
  $('roomCode').value=new URLSearchParams(location.hash.slice(1)).get('room')||''
 }
 $('localMode').onclick=()=>{$('roomPick').hidden=true;$('battle').hidden=false;initArena()}
-$('hostRoom').onclick=()=>enterNet('create','')
+$('hostRoom').onclick=()=>enterNet('create',$('newRoom').value.trim().toUpperCase())
 $('joinRoom').onclick=()=>enterNet('join',$('roomCode').value.trim().toUpperCase())
 $('copyRoom').onclick=async()=>{
  let link=location.origin+location.pathname+'?mode=duel#room='+room
@@ -545,7 +568,7 @@ async function enterNet(action,code){
  if(location.protocol==='file:'||location.hostname.endsWith('github.io')){location.href='https://market-smash-ren.lairen0211.chatgpt.site/?mode=duel';return}
  dropNet();let epoch=netEpoch;room=code;$('notice').textContent='正在連線…'
  try{
- if(action==='create'){let out=await postNet(action);if(epoch!==netEpoch)return;if(!out.code)throw Error();room=out.code}
+ if(action==='create'){let out=await postNet(action);if(epoch!==netEpoch)return;if(out.error){$('notice').textContent=out.error;return}if(!out.code)throw Error();room=out.code}
  let start=Date.now(),out=await postNet('join');if(epoch!==netEpoch)return
  if(out.error){$('notice').textContent=out.error;return}
  if(!out.g)throw Error()

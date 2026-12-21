@@ -22,12 +22,14 @@ async function api(req,db){
  if(!/^[a-f0-9]{32}$/.test(key))return reply({error:'裝置識別失敗'})
  const query=(sql,...args)=>db.prepare(sql).bind(...args)
  if(action==='create'){
-  const id=crypto.randomUUID().replaceAll('-','').slice(0,10).toUpperCase(),g={ps:[createPlayer(),createPlayer()],phase:'wait',tick:0,start:0,round:1,seed:Date.now()>>>0}
+  if(code!==''&&!/^[A-Z0-9]{4,10}$/.test(code))return reply({error:'房號限 4～10 碼英文字母或數字'})
+  const id=code||crypto.randomUUID().replaceAll('-','').slice(0,10).toUpperCase(),g={ps:[createPlayer(),createPlayer()],phase:'wait',tick:0,start:0,round:1,seed:Date.now()>>>0}
   await query('DELETE FROM rooms WHERE expires < ?',Date.now()).run()
-  await query('INSERT INTO rooms VALUES(?,?,?,0,?,?)',id,key,'',JSON.stringify(g),Date.now()+14400000).run()
+  let created=await query('INSERT OR IGNORE INTO rooms VALUES(?,?,?,0,?,?)',id,key,'',JSON.stringify(g),Date.now()+14400000).run()
+  if(!created.meta.changes)return reply({error:'這個房號已有人使用，請換一組或直接加入'})
   return reply({code:id})
  }
- if(!/^[A-F0-9]{10}$/.test(code))return reply({error:'請輸入 10 碼房號'})
+ if(!/^[A-Z0-9]{4,10}$/.test(code))return reply({error:'請輸入 4～10 碼英數房號'})
  for(let attempt=0;attempt<5;attempt++){
   let r=await query('SELECT * FROM rooms WHERE code=?',code).first(),now=Date.now()
   if(!r||r.expires<now)return reply({error:'房間不存在或已過期'})
