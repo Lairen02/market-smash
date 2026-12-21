@@ -40,7 +40,7 @@ summary{cursor:pointer;color:#c5d2e7}#advanced{margin:8px 0 12px;font-size:14px}
 .actions{margin-bottom:20px}.actions button{flex:1;padding:12px 2px}#trainer .next{color:#111a17;background:var(--l);box-shadow:0 0 0 3px #c1ff532e}#trainer button:disabled{opacity:.55}#trainer .go{font-size:15px;padding:12px}#guide details{max-width:660px;margin:10px auto}
 @media(max-width:600px){#trainer h2{font-size:20px}#trainer p{font-size:14px}#directionText{font-size:11px}#directions button{font-size:12px;padding:8px 6px}#game #advanced{font-size:12px}#game .box{padding:8px}#demoGraph{height:100px}#trainer .go{padding:9px 6px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){#tape svg,#demoQ:not(:disabled) i{animation:none!important}}
-</style>
+#payout{display:flex;justify-content:space-between;gap:5px;padding:7px 10px;background:#0b1723;border-radius:8px;margin-top:8px;font-size:14px;font-variant-numeric:tabular-nums}#strike{color:#ffdc65}#net{font-weight:700}#payout span{text-align:right}@media(max-width:600px){#payout{font-size:11px;padding:6px 4px;flex-wrap:wrap}} </style>
 <aside id="fallback" class="box" style="max-width:500px;margin:12vh auto;line-height:1.8"><strong>MARKET SMASH</strong><h2>敲盤！遊戲尚未啟動</h2><p>檔案預覽可能無法執行遊戲。請先下載，若是 ZIP 檔，請先解壓縮。</p><p>在手機「我的檔案」找到下載的 HTML，選擇「開啟方式」→ Chrome。請確認瀏覽器允許 JavaScript。</p><i>看到四檔股票就可以開始了。</i></aside><main hidden><header><strong><i>▰▰</i> MARKET SMASH</strong><div><button id="prefs">設定</button> <button id="ach">成就</button> <button id="sound">音效 開</button> <button id="rank">♛ 排行榜</button></div></header>
 
 <div id="landing"><div id="tape" aria-hidden="true"></div><div id="hub"><div id="hero"><svg viewBox="0 0 510 220" fill="none"><defs><pattern id="introGrid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#93baff22"/></pattern><linearGradient id="introLine"><stop stop-color="#c1ff53" stop-opacity="0"/><stop offset="1" stop-color="#c1ff53"/></linearGradient></defs><path fill="url(#introGrid)" d="M0 15h510v190H0z"/><path d="M0 132L80 98 115 150 149 132 181 175 218 150 266 185 331 99 366 122 450 37M408 42L454 32 452 77" stroke="url(#introLine)" stroke-width="9" stroke-linejoin="round"/>
@@ -68,9 +68,9 @@ summary{cursor:pointer;color:#c5d2e7}#advanced{margin:8px 0 12px;font-size:14px}
 <div class="box"><div class="row"><div><small><span id="mode">總資產</span> NT$</small><div class="big" id="amt"></div></div><div><small>本局損益</small><div class="big" id="gain"></div></div><div><small>成交價</small><div class="big" id="price"></div></div></div>
 <div id="news" hidden></div><div id="plot"><canvas id="chart"></canvas><div id="tip"></div></div>
 <button id="q"><div class="row"><b id="res">瞄準金色</b><small>紅 3%　綠 10%　金 20%</small></div><div id="track"><div id="zone"></div><div id="pin"></div></div></button>
-<div id="directions"><button id="longSide">↗ 現股</button><button id="side">↘ 放空</button><small id="directionText"></small></div><details id="advanced"><summary id="advancedTitle">進階設定</summary><div id="ledger"><span>可用資金<b id="free"></b></span><span id="lockedLabel"><i id="kind">凍結保證金</i><b id="locked"></b></span><span>浮動損益<b id="floating"></b></span><span>維持額<b id="maint"></b></span></div><div id="keysHint"></div><div class="row" id="gear"><b id="mult">1×</b><button id="minus" aria-label="降低槓桿">−</button><input aria-label="盤中槓桿" type="range" min="0" max="15" step="1" value="0" id="slider"><button id="plus" aria-label="提高槓桿">＋</button></div>
+<div id="payout" hidden><b id="strike"></b><span id="net"></span></div><div id="directions"><button id="longSide">↗ 現股</button><button id="side">↘ 放空</button><small id="directionText"></small></div><details id="advanced"><summary id="advancedTitle">進階設定</summary><div id="ledger"><span>可用資金<b id="free"></b></span><span id="lockedLabel"><i id="kind">凍結保證金</i><b id="locked"></b></span><span>浮動損益<b id="floating"></b></span><span>維持額<b id="maint"></b></span></div><div id="keysHint"></div><div class="row" id="gear"><b id="mult">1×</b><button id="minus" aria-label="降低槓桿">−</button><input aria-label="盤中槓桿" type="range" min="0" max="15" step="1" value="0" id="slider"><button id="plus" aria-label="提高槓桿">＋</button></div>
 </details><div class="row wrap"><div><b id="pos"></b><br><small id="info"></small></div><div id="trade" class="row"><select id="size" aria-label="投入比例"><option value=".25">25%</option><option value=".5" selected>50%</option><option value="1">100%</option></select><button class="go" id="buy">買入</button><button id="sell">賣出</button></div></div></div><small>持股時點圖表或按敲盤鍵連敲至黃線。藍線為持倉基準。成交後鎖定倍率。權益低於維持額時自動平倉。平穩期誤敲 6 次凍結 3 秒。</small></div></main>
-<dialog id="beta"><h2>放空還在測試中</h2><p>放空時，股價下跌就能賺錢。先賣出，之後買入回補。</p><p>切換會結束這一局，回到選股畫面。正式資金不變，測試成績不排名。</p><div class="row"><button onclick="this.closest('dialog').close()">留在本局</button><button id="enterTest" class="go">進入測試</button></div></dialog><dialog id="config"><div class="row"><h2>設置</h2><button id="done">完成</button></div><p>點選按鈕後按新鍵，Esc 取消。重複的鍵會互換。</p><button id="volume">音效</button><div id="binds"></div><label class="row">Shift 快調檔數 <select id="stride"></select></label><p>遊戲中開啟選單仍會計時。</p><button id="resetKeys">恢復預設</button></dialog>
+<dialog id="beta"><h2>放空還在測試中</h2><p>先賣出做空，跌到藍線下方後買入平倉。上漲時往下敲，最後一槌命中金色，可以突破黃線。</p><p>切換會結束這一局，回到選股畫面。正式資金不變，測試成績不排名。</p><div class="row"><button onclick="this.closest('dialog').close()">留在本局</button><button id="enterTest" class="go">進入測試</button></div></dialog><dialog id="config"><div class="row"><h2>設置</h2><button id="done">完成</button></div><p>點選按鈕後按新鍵，Esc 取消。重複的鍵會互換。</p><button id="volume">音效</button><div id="binds"></div><label class="row">Shift 快調檔數 <select id="stride"></select></label><p>遊戲中開啟選單仍會計時。</p><button id="resetKeys">恢復預設</button></dialog>
 <dialog id="rescue"><small>再戰一局　·　+ NT$ 1,000,000</small><h2>金庫支援到帳！</h2><p>不用擔心，直接幫你從銀行那金庫偷來一百萬資產繼續敲</p><button class="go" onclick="this.closest('dialog').close()">繼續敲！</button></dialog><dialog id="lab"><div class="row"><h2>測試選單</h2><button onclick="this.closest('dialog').close()">關閉</button></div><p>測試資金獨立，不寫入正式成就與排名。局中切換會放棄本局。</p><button id="toggle"></button><div id="experiments" hidden><p>開局後可手動觸發行情。</p><button id="crash">突發重跌</button> <button id="rise">立即回穩</button> <button id="broke">模擬破產</button><p><label><input type="checkbox" id="calm"> 暫停隨機行情</label></p><button id="fresh">重設測試帳戶</button></div></dialog><dialog id="aw"><div class="row"><h2>本機成就</h2><button onclick="this.parentNode.parentNode.close()">關閉</button></div><div id="awards"></div><small>盤中查看時，時間會繼續倒數。</small></dialog><dialog id="board"><div class="row"><h2 id="heading"></h2><button id="closeBtn">關閉</button></div><div id="summary"></div><h3>本機排行榜 · TOP 10</h3><div id="list"></div></dialog><div id="toast"></div>
 <div id="halo"></div><script>/* Motion 15.0.3
 The MIT License (MIT)
@@ -143,7 +143,16 @@ $('side').onclick=()=>switchSide(true)
 $('longSide').onclick=()=>switchSide(false)
 let pendingShort=false
 $('enterTest').onclick=()=>{if(!run)return;$('beta').close();run=false;test=true;pendingShort=true;page('home');lobby();toast('測試資金獨立 · 進場後按賣出')}
+function signed(v){return (Math.round(v)<0?'−':'+')+'$'+fmt(Math.abs(v))}
 function tradeUI(){
+ $('payout').hidden=!test
+ if(test){
+ $('net').textContent=entry?'現在平倉 '+signed(floating()):'本局已結算 '+signed(cash-base)
+ $('net').style.color=(entry?floating():cash-base)<0?'#ff8b9d':'#82efba'
+ }
+ $('buy').textContent=test&&entry&&short?'買入平倉':'買入'
+ $('sell').textContent=test&&entry&&!short?'賣出平倉':test&&!entry&&wantShort?'賣出做空':'賣出'
+
  $('game').classList.toggle('short',short)
  $('longSide').setAttribute('aria-pressed',String(!wantShort))
  $('side').textContent=test?'↘ 放空':'↘ 放空 · 測試'
@@ -195,7 +204,7 @@ let delta=Math.round(equity())-Math.round(before);if(delta>=1e7)earn(3)
 if(delta)fx.push(delta)
 burst=burst||smash||p<old*.97
 if(p<=stocks[ix][2]*.05){failed=true;if(entry)cash=short?equity():0;entry=0;finish();return}
-if(maintenance()&&equity()<=maintenance()){closePosition();toast('觸及維持額 · 已強制平倉 NT '+fmt(cash))}if(equity()<.5){finish();return}
+if(maintenance()&&equity()<=maintenance()){if(test)$('strike').textContent='強制平倉 '+signed(equity()-cash);closePosition();toast('觸及維持額 · 已強制平倉 NT '+fmt(cash))}if(equity()<.5){finish();return}
 update()
 }
 let calmUntil=0,good=0,limit=0,tail=0
@@ -279,7 +288,7 @@ $('crash').onclick=()=>{if(run&&test){$('calm').checked=false;nextShock=tick;mar
 $('rise').onclick=()=>{if(run&&test){recover();$('lab').close()}}
 $('broke').onclick=()=>{if(run&&test){closePosition();cash=0;finish()}}
 save();bindings()
-$('start').onclick=()=>{wantShort=test&&pendingShort;pendingShort=false;short=false;$('advanced').open=false;entry=qty=margin=ceiling=span=0;$('size').value='.5';base=wallet().money;if(!base)return;calmUntil=good=tail=0;player=$('nick').value.trim()||'匿名玩家';page('game');$('title').textContent=stocks[ix][0]+' / '+stocks[ix][1];cash=base;p=visibleP=stocks[ix][2];bars=[candle()];L=peak=1;$('mult').textContent='1×';$('slider').value=0;ready=lastResult=maximum=0;crisis=deep=false;nextShock=10+Math.floor(Math.random()*6);target=wrong=until=panic=0;failed=burst=false;fx=[];tick=hits=trend=fall=0;window.scrollTo(0,0);run=true;startAt=performance.now();beep(500);update();frame()}
+$('start').onclick=()=>{wantShort=test&&pendingShort;pendingShort=false;short=false;$('advanced').open=false;entry=qty=margin=ceiling=span=0;$('size').value='.5';$('strike').textContent='金色收尾可突破黃線';base=wallet().money;if(!base)return;calmUntil=good=tail=0;player=$('nick').value.trim()||'匿名玩家';page('game');$('title').textContent=stocks[ix][0]+' / '+stocks[ix][1];cash=base;p=visibleP=stocks[ix][2];bars=[candle()];L=peak=1;$('mult').textContent='1×';$('slider').value=0;ready=lastResult=maximum=0;crisis=deep=false;nextShock=10+Math.floor(Math.random()*6);target=wrong=until=panic=0;failed=burst=false;fx=[];tick=hits=trend=fall=0;window.scrollTo(0,0);run=true;startAt=performance.now();beep(500);update();frame()}
 function sync(){if(!run)return false;let elapsed=Math.min(180,Math.floor((performance.now()-startAt)/1000))
 while(tick<elapsed){tick++;bars.push(candle());if(tick*1000>=until)market();else nextShock++;if(!run)return false}
 statusUI()
@@ -289,10 +298,12 @@ function order(selling){
  if(!sync()||now()<until)return
  if(entry){
  if(selling===short)return
- let name=short?'已回補':'已賣出';closePosition();toast(name+' · 資金 $'+fmt(cash));beep(290)
+ let name=short?'已回補':'已賣出',net=floating();closePosition()
+ if(test){$('strike').textContent='本筆已結算 '+signed(net);toast(name+' '+signed(net));feedback($('payout'),net>=0?'#6aeeba':'#ff879a');if(net>0)beep(880)}
+ else toast(name+' · 資金 $'+fmt(cash));beep(290)
  }else{
  if(selling!==wantShort||selling&&!test)return
- short=selling;entry=p;margin=cash*Number($('size').value);qty=margin*L/entry
+ $('strike').textContent='金色收尾可突破黃線';short=selling;entry=p;margin=cash*Number($('size').value);qty=margin*L/entry
  peak=Math.max(peak,L);if(L===500)earn(1)
  toast((short?'已放空':'已買入')+'　$'+p.toFixed(2));beep(530)
  }
@@ -310,8 +321,16 @@ grade=gold?'完美 +20%':green?'命中 +10%':'擦邊 +3%'
 ready=now()+(gold?0:green?100:500);lastResult=now()+450
 let amount=Math.max(.01,(short?span:maximum)*(gold?.20:green?.1:.03));let v=short?Math.max(ceiling,p-amount):Math.min(target,p+amount)
 hits++;beep(gold?930:green?560:210)
-if(!short&&v>=target-.005){v=target;settle()}
+let beforeHit=equity(),beforeNet=floating(),end=short?v<=ceiling+.005:v>=target-.005
+let extra=test&&gold&&end?Math.min(goal()*.005,(short?span:maximum)*.10):0
+if(end){v=goal()+(short?-extra:extra);if(!short)settle()}
 move(v,true);roll()
+if(test&&entry){
+ let gain=Math.round(equity()-beforeHit),cross=beforeNet<0&&floating()>=.5
+ $('strike').textContent=(cross?'逆轉！':extra?'金色突破':beforeNet<0?'追回':'這一槌')+' +$'+fmt(gain)
+ feedback($('strike'),gold?'#ffd84a':'#7eebcd')
+ if(cross){beep(1150);feedback($('net'))}
+}
 if(gold)beep(1240);feedback($('q'),gold?'#ffdc51':green?'#50e5a1':'#fd818b')
 if(gold&&!reduce.matches)cv.animate([{translate:'0 '+(gold?3:1)+'px'},{translate:'0 -3px'},{translate:'0 0'}],160)}
 $('q').onpointerdown=hit
@@ -342,18 +361,31 @@ cv.onpointerdown=hit;document.onkeydown=e=>{
 }
 function frame(){if(!sync())return;requestAnimationFrame(frame);let w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h)
 let count=w<500?25:52, data=bars.slice(-count),step=(w-78)/count
-let hi=Math.max(goal(),...data.map(b=>b.h)),lo=Math.min(goal()||p,...data.map(b=>b.l)),pad=Math.max(.002*p,(hi-lo)*.12)
+let hi=Math.max(test?entry:0,goal(),...data.map(b=>b.h)),lo=Math.min(test&&entry?entry:p,goal()||p,...data.map(b=>b.l)),pad=Math.max(.002*p,(hi-lo)*.12)
 hi+=pad;lo-=pad
 let y=v=>22+(hi-v)/(hi-lo)*(h-77),x=i=>9+(i+.5)*step
 function line(a,b,c,d,color){ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()}
 ctx.font='11px monospace';ctx.fillStyle='#9cacc3'
 for(let i=0;i<5;i++){let v=lo+(hi-lo)*i/4;line(0,y(v),w-64,y(v),'#223047');ctx.fillText(v.toFixed(2),w-60,y(v)+3)}
+if(test&&entry){
+ ctx.fillStyle=floating()>=0?'#41f29a22':'#ff47652b'
+ ctx.fillRect(0,y(entry),w-65,y(p)-y(entry))
+ let stop=entry+(short?1:-1)*(cash-maintenance())/qty
+ if(maintenance()&&stop>=lo&&stop<=hi){
+ line(0,y(stop),w-65,y(stop),'#ff536e');ctx.fillStyle='#ff8599';ctx.fillText('強平 '+stop.toFixed(2),w-158,y(stop)-4)
+ }
+}
 data.forEach((b,i)=>{let X=x(i),time=bars.length-data.length+i
 if(time%(count===25?5:10)===0){line(X,16,X,h-49,'#1d2a3c');ctx.fillStyle='#8a9bb4';ctx.fillText(time+'s',X-6,h-36)}
 let c=b.c>b.o?'#50e5a1':b.c<b.o?'#ff657d':'#afbdd1'
 line(X,y(b.h),X,y(b.l),c);ctx.fillStyle=c;ctx.fillRect(X-step*.32,Math.min(y(b.o),y(b.c)),step*.64,Math.max(1.5,Math.abs(y(b.o)-y(b.c))))})
 ctx.setLineDash([4,4]);for(let [v,c] of [[entry,'#7ea6ff'],[goal(),'#ffc747']])if(v>=lo&&v<=hi)line(0,y(v),w-65,y(v),c)
-ctx.setLineDash([]);let X=x(data.length-1)
+ctx.setLineDash([])
+if(test&&entry){
+ let y0=y(entry);ctx.fillStyle='#142847';ctx.fillRect(0,y0-9,110,18)
+ ctx.fillStyle='#b9dbff';ctx.fillText((short?'空 ↓ ':'多 ↑ ')+entry.toFixed(2)+(short?' 下方賺':' 上方賺'),4,y0+4)
+}
+let X=x(data.length-1)
 ctx.fillStyle='#ecf4ff';ctx.fillText('1s  O '+data[data.length-1].o.toFixed(2)+'  H '+data[data.length-1].h.toFixed(2)+'  L '+data[data.length-1].l.toFixed(2)+'  C '+p.toFixed(2),6,12)
 ctx.beginPath();ctx.arc(X,y(p),3,0,7);ctx.fill()
 if(fx.length||burst)effects(X,y(p),w,h)}
