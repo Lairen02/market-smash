@@ -1,7 +1,7 @@
 <h1 align="center">📉 敲盤！ MARKET SMASH 🔨</h1>
 <p align="center"><strong>還在看著朋友躺著賺，自己的股票卻一路往下掉？</strong><br>給你三分鐘、一百萬遊戲幣，還有一把能把股價敲回去的槌子。</p>
 <p align="center"><a href="https://market-smash-ren.lairen0211.chatgpt.site/"><img alt="立即開盤，線上遊玩" src="https://img.shields.io/badge/▶_立即開盤-線上遊玩-c1ff53?style=for-the-badge&labelColor=151e30"></a></p>
-<p align="center">單人 180 秒　·　同機雙人 30 秒　·　手機也能玩</p>
+<p align="center">單人 180 秒　·　同機雙人每輪 10 分鐘　·　手機也能玩</p>
 
 [![主頁即時 K 線與錘子錯屏示範，點圖開玩](media/menu.gif)](https://market-smash-ren.lairen0211.chatgpt.site/)
 
@@ -61,12 +61,16 @@
 
 [![雙人實機對戰，點圖挑戰朋友](media/duel.gif)](https://market-smash-ren.lairen0211.chatgpt.site/?mode=duel)
 
-把手機放在兩人中間，各點自己的判定條。共用鍵盤時，左邊按 **F**，右邊按 **J**。兩人各拿 100 萬，承受相同行情，30 秒後比誰的錢多。對戰不影響單人存款，目前限同一台裝置。
+兩人各帶 100 萬開盤。每輪 10 分鐘，盤面時間從 09:00 走到 18:00。收盤時雙方還有資產，就帶著餘額進入下一輪。任一方破產，對戰立即結束。
+
+**切盤**　點上方玩家或按數字 1、2。原本的盤會縮到右上角，點小盤就能切回。兩人共用同一個主盤，右上角的小盤持續更新。
+
+**出手**　玩家 1 按 F 或點主圖，玩家 2 按 J。手機可各點自己的判定條。主盤是自己就救市，最高回到本輪開盤價。主盤是對手就讓對手下跌。
 
 <details>
-<summary>最後一秒落後 5 萬，能靠一槌翻盤嗎？</summary>
+<summary>對手剩 3 萬，怎麼一槌結束比賽？</summary>
 
-能！如果對手沒出手，你敲中金色就賺 4 萬，對手再扣 2 萬，反超 1 萬。綠色穩賺 2 萬，紅色會虧 1 萬。
+切到對手的盤，敲中金色扣 4 萬，對手直接破產。綠色扣 2 萬，對手還能救市。紅色則是自己損失 1 萬。
 
 </details>
 
