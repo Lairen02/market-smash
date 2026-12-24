@@ -30,12 +30,13 @@ function advance(g,now){
 }
 async function api(req,db){
  if(req.method!=='POST'||!req.headers.get('content-type')?.startsWith('application/json'))return reply({error:'請重新開啟遊戲'})
- const {action,code,key,seq,attack,at,easy,lev,size,short}=await req.json()
+ const {action,code,key,seq,attack,at,easy,lev,size,short,nick}=await req.json()
+ const name=typeof nick==='string'?nick.trim().replace(/[<>\u0000-\u001f]/g,'').slice(0,12):''
  if(!/^[a-f0-9]{32}$/.test(key))return reply({error:'裝置識別失敗'})
  const query=(sql,...args)=>db.prepare(sql).bind(...args)
  if(action==='create'){
   if(code!==''&&!/^[A-Z0-9]{4,10}$/.test(code))return reply({error:'房號限 4～10 碼英文字母或數字'})
-  const id=code||crypto.randomUUID().replaceAll('-','').slice(0,10).toUpperCase(),g={easy:easy===true,ps:[createPlayer(),createPlayer()],phase:'wait',tick:0,start:0,round:1,seed:Date.now()>>>0}
+  const id=code||crypto.randomUUID().replaceAll('-','').slice(0,10).toUpperCase(),g={names:[name||"玩家 1",""],easy:easy===true,ps:[createPlayer(),createPlayer()],phase:'wait',tick:0,start:0,round:1,seed:Date.now()>>>0}
   await query('DELETE FROM rooms WHERE expires < ?',Date.now()).run()
   let created=await query('INSERT OR IGNORE INTO rooms VALUES(?,?,?,0,?,?)',id,key,'',JSON.stringify(g),Date.now()+14400000).run()
   if(!created.meta.changes)return reply({error:'這個房號已有人使用，請換一組或直接加入'})
@@ -46,14 +47,14 @@ async function api(req,db){
   let r=await query('SELECT * FROM rooms WHERE code=?',code).first(),now=Date.now()
   if(!r||r.expires<now)return reply({error:'房間不存在或已過期'})
   let g=JSON.parse(r.state),i=key===r.host?0:key===r.guest?1:-1,write=false
-  if(i<0&&action==='join'&&!r.guest&&g.phase==='wait'){i=1;r.guest=key;g.phase='ready';write=true}
+  if(i<0&&action==='join'&&!r.guest&&g.phase==='wait'){i=1;r.guest=key;g.names??=['玩家 1',''];g.names[1]=name||'玩家 2';g.phase='ready';write=true}
   if(i<0)return reply({error:'房間已滿或已離開'})
   for(let x of g.ps)if(x.price==null)Object.assign(x,{price:x.money,cash:x.money,entry:0,margin:0,lev:1,short:false});let old=g.phase;advance(g,now);write=write||old!==g.phase
   if(action==='leave'&&!['end','left'].includes(g.phase)){g.phase='left';write=true}
   if(action==='start'&&i===0&&['ready','close','end'].includes(g.phase)){
    if(g.phase==='end'){g.ps=[createPlayer(),createPlayer()];g.round=1}
    else if(g.phase==='close')g.round++
-   g.start=now+2500;g.tick=0;g.phase='live';write=true
+   g.start=now+5500;g.tick=0;g.phase='live';write=true
    for(let p of g.ps){if(!p.price)p.price=1000000;let c=p.ref=p.price/10000;if(g.easy)orderTrade(p,false,1,1,false);p.rows.shift();p.rows.push({o:c,c,h:c,l:c});p.msg='瞄準金色';p.last=0}
   }
   let p=g.ps[i]
