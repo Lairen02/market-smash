@@ -65,8 +65,14 @@ summary{cursor:pointer;color:#c5d2e7}#advanced{margin:8px 0 12px;font-size:14px}
 #boards svg{width:100%;height:100%;display:block}#bigK{inset:0;width:100%;height:100%;border:0}#miniK{right:4px;top:4px;width:29%;height:32%;border:1px solid #87beef;box-shadow:0 3px 15px #0009;transform-origin:top right}#miniK small{position:absolute;top:0;left:4px;font-size:10px;background:#111c2fd9}
 #arena{margin-top:8px}.lane{padding:8px}.lane button{padding:10px 6px;font-size:13px}.lane output{margin:4px 0;font-size:12px}.lane .rail{margin:5px 0 10px;height:17px}#verdict{margin:10px auto;font-size:14px}#duelTime{font: bold clamp(12px,2vw,18px) monospace;color:var(--l)}
 #roomPick{max-width:520px;margin:auto}#roomPick .box{padding:22px}#roomPick input{width:55%;min-width:0;text-transform:uppercase}#roomPick .go{width:100%}#localMode{margin-top:18px}#roomLine .row{flex-wrap:wrap;gap:5px;margin-top:10px}#roomID{font-size:14px;color:var(--l)}#roomLine:not([hidden])~.row .back,#roomLine:not([hidden])~#deskRules,#roomLine[hidden]~#webRules{display:none}#roomLine:not([hidden])~.row{margin-top:8px}
+#ruleBar{display:flex;align-items:center;gap:10px;margin:10px auto;flex-wrap:wrap}#ruleBar div{display:flex;padding:3px;background:#0b1320;border-radius:12px}#ruleBar button{font-size:14px;padding:7px 14px}#ruleBar [aria-pressed=true]{background:var(--l);color:#0a131c;font-weight:bold}#ruleBar button:disabled{opacity:1;cursor:default}#bulletin{margin-left:auto}#bulletin.unread:after{content:' ●';color:var(--l)}#updates{max-width:min(92vw,500px);line-height:1.65}#versions article{border-top:1px solid #344459;padding:12px 0}#versions b{color:var(--l)}#versions p{margin:4px 0}
+.easy #gear,.easy #size,.easy #directions,.easy #payout,.easy #advanced,.easy #shortHelp,.easy #keysHint,.easy #game>small{display:none!important}
+#onlineOrders{margin:7px 0}#onlineOrders #trade{min-width:50%}#onlineOrders #keysHint{font-size:12px}#onlineOrders #pos{font-size:14px}#onlineOrders #info{font-size:12px}
+@media(max-width:640px){#ruleNote{order:3;width:100%;font-size:12px}#ruleBar{gap:4px}#onlineOrders #trade{min-width:100%}#onlineOrders{padding:8px}#onlineOrders #keysHint{display:none}#onlineOrders #directions button{font-size:12px;padding:6px}#multi #boards{height:23svh}}
 </style>
 <aside id="fallback" class="box" style="max-width:500px;margin:12vh auto;line-height:1.8"><strong>MARKET SMASH</strong><h2>敲盤！遊戲尚未啟動</h2><p>檔案預覽可能無法執行遊戲。請先下載，若是 ZIP 檔，請先解壓縮。</p><p>在手機「我的檔案」找到下載的 HTML，選擇「開啟方式」→ Chrome。請確認瀏覽器允許 JavaScript。</p><i>看到四檔股票就可以開始了。</i></aside><main hidden><header><strong><i>▰▰</i> MARKET SMASH</strong><div><button id="prefs">設定</button> <button id="ach">成就</button> <button id="sound">音效 開</button> <button id="rank">♛ 排行榜</button></div></header>
+<div id="ruleBar"><div><button id="easy">簡易</button><button id="pro">複雜</button></div><small id="ruleNote"></small><button id="bulletin">公告</button></div>
+<dialog id="updates"><div class="row"><h2>更新公告</h2><button id="readNews">知道了</button></div><div id="versions"></div></dialog>
 
 <div id="landing"><canvas id="tape" aria-hidden="true"></canvas><div id="hub"><div id="hero"><svg role="button" tabindex="0" aria-label="敲擊主畫面的錘子" id="hammer" viewBox="0 0 510 220" fill="none"><defs><pattern id="introGrid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#93baff22"/></pattern><linearGradient id="introLine"><stop stop-color="#c1ff53" stop-opacity="0"/><stop offset="1" stop-color="#c1ff53"/></linearGradient></defs><path fill="url(#introGrid)" d="M0 15h510v190H0z"/><path d="M0 132L80 98 115 150 149 132 181 175 218 150 266 185 331 99 366 122 450 37M408 42L454 32 452 77" stroke="url(#introLine)" stroke-width="9" stroke-linejoin="round"/>
 <g transform="translate(247 120) rotate(-32)" stroke="#080f1b" stroke-width="5"><animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 -10;0 0" dur="3s" repeatCount="indefinite"/><rect x="-179" y="-14" width="170" height="28" rx="7" fill="#8496c8"/><path d="M-166 -12v24m15 -24v24m15 -24v24m15 -24v24m15 -24v24"/><rect x="-51" y="-73" width="108" height="132" rx="15" fill="#689133"/><rect x="-53" y="-79" width="95" height="127" rx="13" fill="#c1ff53"/><path d="M-51 -54H41M-51 23H41"/><path fill="#101823" stroke="none" d="M-10 -44H13L-3 -19H15L-18 14 -9 -10H-26Z"/></g><path stroke="#fff" stroke-width="4" d="M232 180l-30 -4m38 15 -16 12m62 -21 27 4m-34 6 14 17"/></svg><h1>敲盤<i>！</i></h1><p>給我三分鐘，把跌掉的敲回來。</p></div>
@@ -83,7 +89,7 @@ summary{cursor:pointer;color:#c5d2e7}#advanced{margin:8px 0 12px;font-size:14px}
 <div class="actions"><button id="dl">現股</button><button id="ds">放空</button><button id="db">買入</button><button id="de">賣出</button></div><div class="row"><button id="again">重練</button><button id="tryShort">練習放空 →</button><button class="go" id="practice">玩單人模式 →</button></div></div>
 <details class="box"><summary>快捷鍵與進階規則</summary><p id="lesson"></p><p>平穩期誤敲 6 次會凍結 3 秒。紅、綠、金分別回補這段最大跌幅的 3%、10%、20%。</p><p>新手先用 1 倍。槓桿會放大損益，成交後鎖定。權益降到初始保證金一半時強制平倉。持倉時本金不變，預估損益會隨市場變動。平倉、強平或收盤後才更新本金。收盤資金帶到下一局，歸零後補回 100 萬。</p></details></div>
 <div id="multi" hidden>
-<div id="roomPick"><button class="back">← 主頁</button><h2>雙人敲盤</h2><div class="box"><small>ONLINE　｜　每輪 10 分鐘</small><h2>與朋友連線</h2>
+<div id="roomPick"><button class="back">← 主頁</button><h2>雙人敲盤</h2><small>房主在上方選擇玩法。加入房間時自動同步。</small><div class="box"><small>ONLINE　｜　每輪 10 分鐘</small><h2>與朋友連線</h2>
 <p>建立房號</p><div class="row"><input id="newRoom" aria-label="自訂房號" maxlength="10" autocomplete="off" placeholder="留空隨機產生"><button id="hostRoom" style="background:var(--l);color:#101922">建立房間</button></div><p>加入房號</p>
 <div class="row"><input id="roomCode" aria-label="房號" placeholder="輸入朋友的房號" maxlength="10" autocomplete="off"><button id="joinRoom">加入房間</button></div><p id="notice" role="status"></p></div>
 <button id="localMode">共用一台裝置遊玩 →</button></div>
@@ -96,7 +102,7 @@ summary{cursor:pointer;color:#c5d2e7}#advanced{margin:8px 0 12px;font-size:14px}
 </div>
 <div id="arena"></div>
 <div id="verdict" role="status"></div><button id="match" class="go">開始對戰</button>
-<p id="webRules">點對方的名字進攻，點右上小盤回防。點主圖、判定條或按空白鍵出手。綠色 2 萬、金色 4 萬，紅色自己虧 1 萬。每輪 10 分鐘，資產歸零淘汰。重新整理後可在同一分頁重新加入。</p><p id="deskRules">同機雙人 · 上方點玩家切換主盤，點右上小盤返回。點大盤由玩家 1 敲擊。F／J 或點各自的判定條，主盤是自己就救市，是對手就攻擊。綠色 2 萬、金色 4 萬，紅色自己虧 1 萬。每輪 10 分鐘，收盤資產延續，歸零淘汰。</p></div>
+<p id="webRules">點對方的玩家欄進攻，點右上小盤回防。持倉後點主圖或判定條。綠色移動 2 元、金色 4 元，紅色讓自己的盤反向 1 元。買賣只操作自己的股票。股價或資產歸零即淘汰。每輪 10 分鐘，資產歸零淘汰。重新整理後可在同一分頁重新加入。</p><p id="deskRules">同機雙人 · 上方點玩家切換主盤，點右上小盤返回。點大盤由玩家 1 敲擊。F／J 或點各自的判定條，主盤是自己就救市，是對手就攻擊。綠色 2 萬、金色 4 萬，紅色自己虧 1 萬。每輪 10 分鐘，收盤資產延續，歸零淘汰。</p></div>
 </div><div id="home" hidden><button class="back">← 返回主頁</button><section><div><small><i>●　03:00　</i><b id="balance"></b></small><h1>敲盤<i>！</i></h1><p>選一檔股票，趁下跌時點圖表，把股價敲回去。</p></div>
 <svg viewBox="0 0 510 220" fill="none"><defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#93baff22"/></pattern><linearGradient id="s"><stop stop-color="#c1ff53" stop-opacity="0"/><stop offset="1" stop-color="#c1ff53"/></linearGradient></defs><path fill="url(#grid)" d="M0 15h510v190H0z"/><path d="M0 132L80 98 115 150 149 132 181 175 218 150 266 185 331 99 366 122 450 37M408 42L454 32 452 77" stroke="url(#s)" stroke-width="9" stroke-linejoin="round"/>
 <g transform="translate(247 120) rotate(-32)" stroke="#080f1b" stroke-width="5"><animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 -10;0 0" dur="3s" repeatCount="indefinite"/><rect x="-179" y="-14" width="170" height="28" rx="7" fill="#8496c8"/><path d="M-166 -12v24m15 -24v24m15 -24v24m15 -24v24m15 -24v24"/><rect x="-51" y="-73" width="108" height="132" rx="15" fill="#689133"/><rect x="-53" y="-79" width="95" height="127" rx="13" fill="#c1ff53"/><path d="M-51 -54H41M-51 23H41"/><path fill="#101823" stroke="none" d="M-10 -44H13L-3 -19H15L-18 14 -9 -10H-26Z"/></g><path stroke="#fff" stroke-width="4" d="M232 180l-30 -4m38 15 -16 12m62 -21 27 4m-34 6 14 17"/></svg></section>
@@ -143,8 +149,8 @@ try{ranks=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
 function beep(f){try{if(!enabled||!window.AudioContext)return;if(!audio)audio=new AudioContext();audio.resume();let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(f*1.6,t+.11);g.gain.value=.06;g.gain.exponentialRampToValueAtTime(.001,t+.17);o.connect(g).connect(audio.destination);o.start();o.stop(t+.18)}catch{}}
 $('sound').onclick=()=>{$('sound').textContent=(enabled=!enabled)?'音效 開':'音效 關';beep(550)}
 function toast(s){$('toast').textContent=s;$('toast').animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0',offset:.15},{opacity:1,offset:.78},{opacity:0}],1200)}
-function choose(){for(let [id,k] of [['cards',ix]])Array.from($(id).children).forEach((b,j)=>{b.classList.toggle('on',j===k);b.setAttribute('aria-pressed',j===k)})
-$('risk').textContent=stocks[ix][0]+'　｜　開盤 1×，盤中可調至 500×。跌勢時點擊判定條或圖表，依本段最大跌幅回補。'}
+let simple=true;function choose(){for(let [id,k] of [['cards',ix]])Array.from($(id).children).forEach((b,j)=>{b.classList.toggle('on',j===k);b.setAttribute('aria-pressed',j===k)})
+$('risk').textContent=simple?'開盤自動買入 · 點圖救市，賣出後可再買回':stocks[ix][0]+'　｜　開盤 1×，盤中可調至 500×。跌勢時點擊判定條或圖表，依本段最大跌幅回補。'}
 stocks.forEach(([name,code,v,r,c,tag],j)=>{
 let b=document.createElement('button'),pts=['0,51 14,45 23,49 36,40 49,41 60,33 71,37 88,24 97,29 114,23 132,26 144,16 157,20 172,13 185,16 200,9','0,39 15,31 26,40 40,25 55,21 65,34 76,28 92,45 112,36 122,20 132,25 148,9 163,22 174,19 188,29 200,18','0,50 15,34 25,40 42,12 58,24 68,17 84,44 95,39 112,52 128,19 144,30 154,10 168,23 184,17 200,4','0,22 13,40 24,13 40,45 52,37 66,54 82,8 100,30 111,17 123,46 140,33 150,52 165,16 178,28 192,5 200,14'][j]
 b.className='card';b.style.setProperty('--c',c);b.innerHTML='<small>'+code+'</small><b>'+name+'</b><svg viewBox="0 0 200 60" preserveAspectRatio="none"><defs><linearGradient id="g'+j+'" x2="0" y2="1"><stop stop-color="'+c+'" stop-opacity=".35"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#g'+j+')" points="0,60 '+pts+' 200,60"/><polyline stroke="'+c+'" stroke-width="2.5" fill="none" points="'+pts+'"/></svg><div class="row">$'+v+'.00 <small>'+tag+'</small></div>';b.onclick=()=>{ix=j;choose();beep(300+j*80)};$('cards').append(b)})
@@ -157,7 +163,7 @@ $('ach').onclick=()=>{$('awards').innerHTML=names.map((n,i)=>'<div class="box"><
 $('plus').onclick=()=>gear(levels.indexOf(L)+1)
 $('minus').onclick=()=>gear(levels.indexOf(L)-1)
 $('slider').oninput=e=>gear(Number(e.currentTarget.value))
-function gear(i){if(!sync()||now()<until||entry)return
+function gear(i){if(simple)return;if(online){if(netState.ps[mySeat].entry)return;L=levels[Math.max(0,Math.min(15,i))];drawOrders();return}if(!sync()||now()<until||entry)return
 L=levels[Math.max(0,Math.min(15,i))];$('slider').value=levels.indexOf(L);$('mult').textContent=L+'×';update()}
 function roll(){center=.21+.58*Math.random();phase=Math.random()*2;started=now();$('zone').style.left=(center*100-20)+'%';aim()}
 function aim(){point=1-Math.abs((phase+Math.max(0,now()-started)/1050)%2-1);$('pin').style.left='calc('+point*100+'% - 2px)'}
@@ -171,11 +177,11 @@ function maintenance(){return entry&&(short||L>1)?margin*.5:0}
 function closePosition(){
  cash=equity();entry=qty=margin=ceiling=span=0;short=false
 }
-$('size').onchange=()=>{if(run&&!entry)update()}
+$('size').onchange=()=>{if(online)return drawOrders();if(run&&!entry)update()}
 function feedback(el,color='#bcfa56'){
  if(!reduce.matches)el.animate([{boxShadow:'0 0 0 2px '+color,scale:'.975'},{boxShadow:'0 0 0 6px '+color+'00',scale:'1'}],{duration:340,easing:'ease-out'})
 }
-function switchSide(toShort){
+function switchSide(toShort){if(simple)return;if(online){if(!netState.ps[mySeat].entry)wantShort=toShort;drawOrders();return}
  if(!sync()||now()<until)return
  if(entry){toast(short?'先買入回補，再切換現股':'先賣出持股，再切換放空');feedback($(short?'buy':'sell'));return}
  if(toShort&&!test){$('beta').showModal();return}
@@ -265,6 +271,13 @@ function recover(){
 }
 function market(){
  if(test&&$('calm').checked){nextShock++;return}
+ if(simple){let r=stocks[ix][3],shock=tick>=nextShock
+if(shock){crisis=true;panic=0;nextShock=tick+21+Math.floor(Math.random()*18);news=['土撥鼠襲擊交易所','交易主機過熱','供應鏈突發中斷'][Math.floor(Math.random()*3)];beep(130)}
+let change=shock?-.064-r*4-Math.random()*.035:crisis?(.018*Math.random()-.023-Math.min(.033,++panic*.0015)):r*(Math.random()+Math.random()-0.86)*.64
+let v=+(p*(1+change)).toFixed(2)
+if(v<p&&!target){target=p;maximum=wrong=0;if(!crisis)news='盤中回檔';roll()}
+if(target&&v>=target){target=0;crisis=false}
+move(v);return}
  let r=stocks[ix][3],shock=tick>=nextShock
  if(shock){
  crisis=true;panic=0;nextShock=tick+27+Math.floor(Math.random()*18);news=['土撥鼠襲擊交易所','交易主機過熱','供應鏈突發中斷'][Math.floor(Math.random()*3)];beep(130)
@@ -284,7 +297,23 @@ function market(){
  if(target&&v>=target)settle()
  move(v)
 }
-let base=1e6,test=false,real={money:1e6,failures:0},demo={...real},defaults=['KeyA','KeyD','Space','KeyQ','KeyE'],keys=[...defaults],stride=5,listen=-1,seq=''
+try{simple=localStorage.smashStyle!=='pro'}catch{}
+const releases=[
+ ['2026.12.25','兩種玩法，自己選','簡易開盤就持股，跌了直接敲。複雜保留槓桿與保證金。連線對戰沿用單人的買賣、倍率和自訂按鍵。'],
+ ['2026.12.21','好友房與閃電錘','用房號邀請朋友跨裝置對戰。點主頁的錘子，看看 K 線能飛多高。']
+]
+$('versions').innerHTML=releases.map(([v,title,msg])=>'<article><small>'+v+'</small><br><b>'+title+'</b><p>'+msg+'</p></article>').join('')
+try{if(localStorage.smashRead!==releases[0][0])$('bulletin').classList.add('unread')}catch{}
+$('bulletin').onclick=()=>{$('updates').showModal();$('bulletin').classList.remove('unread');try{localStorage.smashRead=releases[0][0]}catch{}}
+$('readNews').onclick=()=>$('updates').close()
+function styleUI(lock=false){
+ document.body.classList.toggle('easy',simple)
+ $('easy').disabled=$('pro').disabled=lock
+ $('easy').setAttribute('aria-pressed',simple);$('pro').setAttribute('aria-pressed',!simple)
+ $('ruleNote').textContent=(lock?'本局固定 · ':'')+(simple?'開盤持股 · 全額買賣 · 專心敲盤':'自選倉位 · 1～500 倍 · 保證金')
+}
+for(let id of ['easy','pro'])$(id).onclick=()=>{simple=id==='easy';try{localStorage.smashStyle=simple?'easy':'pro'}catch{}styleUI();choose()}
+choose();let base=1e6,test=false,real={money:1e6,failures:0},demo={...real},defaults=['KeyA','KeyD','Space','KeyQ','KeyE'],keys=[...defaults],stride=5,listen=-1,seq=''
 try{real=JSON.parse(localStorage.smashWallet||'null')||real;keys=JSON.parse(localStorage.smashKeys||'null')||keys;stride=+localStorage.smashStride||5}catch{}
 real={money:real.money,failures:real.failures??ranks.filter(r=>r.score===0).length,notice:!!real.notice}
 if(real.failures>=10)earn(2)
@@ -337,13 +366,13 @@ $('crash').onclick=()=>{if(run&&test){$('calm').checked=false;nextShock=tick;mar
 $('rise').onclick=()=>{if(run&&test){recover();$('lab').close()}}
 $('broke').onclick=()=>{if(run&&test){closePosition();cash=0;finish()}}
 save();bindings()
-$('start').onclick=()=>{wantShort=test&&pendingShort;pendingShort=false;short=false;$('advanced').open=false;entry=qty=margin=ceiling=span=0;$('size').value='.5';$('strike').textContent='金色收尾可突破黃線';base=wallet().money;if(!base)return;calmUntil=good=tail=0;player=$('nick').value.trim()||'匿名玩家';page('game');$('title').textContent=stocks[ix][0]+' / '+stocks[ix][1];cash=base;p=visibleP=stocks[ix][2];bars=[candle()];L=peak=1;$('mult').textContent='1×';$('slider').value=0;ready=lastResult=maximum=0;crisis=deep=false;nextShock=10+Math.floor(Math.random()*6);target=wrong=until=panic=0;failed=burst=false;fx=[];tick=hits=trend=fall=0;window.scrollTo(0,0);run=true;startAt=performance.now();beep(500);update();frame()}
+$('start').onclick=()=>{wantShort=!simple&&test&&pendingShort;pendingShort=false;short=false;$('advanced').open=false;entry=qty=margin=ceiling=span=0;$('size').value=simple?'1':'.5';$('strike').textContent='金色收尾可突破黃線';base=wallet().money;if(!base)return;calmUntil=good=tail=0;player=$('nick').value.trim()||'匿名玩家';page('game');$('title').textContent=stocks[ix][0]+' / '+stocks[ix][1];cash=base;p=visibleP=stocks[ix][2];bars=[candle()];L=peak=1;$('mult').textContent='1×';$('slider').value=0;ready=lastResult=maximum=0;crisis=deep=false;nextShock=10+Math.floor(Math.random()*6);target=wrong=until=panic=0;failed=burst=false;fx=[];tick=hits=trend=fall=0;window.scrollTo(0,0);run=true;startAt=performance.now();beep(500);if(simple){entry=p;margin=cash;qty=cash/p}update();frame()}
 function sync(){if(!run)return false;let elapsed=Math.min(180,Math.floor((performance.now()-startAt)/1000))
 while(tick<elapsed){tick++;bars.push(candle());if(tick*1000>=until)market();else nextShock++;if(!run)return false}
 statusUI()
 if(elapsed>=180){finish();return false}
 let t=180-elapsed;$('time').textContent='0'+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');$('bar').value=t;return true}
-function order(selling){
+function order(selling){if(online){if(duel&&Date.now()+offset<netState.start){toast('等待開盤');return}if(duel&&!sending){sending=true;sendNet(selling?'sell':'buy',{lev:L,short:wantShort,size:+$('size').value}).finally(()=>sending=false)}return}
  if(!sync()||now()<until)return
  if(entry){
  if(selling===short)return
@@ -371,7 +400,7 @@ ready=now()+(gold?0:green?100:500);lastResult=now()+450
 let amount=Math.max(.01,(short?span:maximum)*(gold?.20:green?.1:.03));let v=short?Math.max(ceiling,p-amount):Math.min(target,p+amount)
 hits++;beep(gold?930:green?560:210)
 let beforeHit=equity(),beforeNet=floating(),end=short?v<=ceiling+.005:v>=target-.005
-let extra=test&&gold&&end?Math.min(goal()*.005,(short?span:maximum)*.10):0
+let extra=!simple&&test&&gold&&end?Math.min(goal()*.005,(short?span:maximum)*.10):0
 if(end){v=goal()+(short?-extra:extra);if(!short)settle()}
 move(v,true);roll()
 if(test&&entry){
@@ -402,8 +431,15 @@ cv.onpointerdown=hit;document.onkeydown=e=>{
  let old=keys.indexOf(e.code);if(old>=0)keys[old]=keys[listen];keys[listen]=e.code;listen=-1;bindings();save();return
  }
  if(e.target.id==='newRoom'||e.target.id==='roomCode'||e.target.id==='nick'||document.querySelector('dialog[open]'))return
-if(duel){if(online&&e.code==='Space'){e.preventDefault();if(!e.repeat)netHit();return}if(e.code==='Digit1'||e.code==='Digit2')switchStock(Number(e.code.at(-1))-1);if(['KeyF','KeyJ'].includes(e.code)){e.preventDefault();if(!e.repeat)smash(e.code==='KeyF'?0:1)}return}
- if(!e.repeat&&/^Key/.test(e.code)){seq=(seq+e.code.slice(3)).slice(-6);if(seq.endsWith('LAIRE')||seq.endsWith('LA'))return;if(seq==='LAIREN'){seq='';lab();return}}
+if(online){
+ let i=keys.indexOf(e.code)
+ if(i>=0){e.preventDefault();if(e.repeat)return
+ if(i===2)netHit();else if(i>=3)$(i===3?'buy':'sell').click();else gear(levels.indexOf(L)+(i?1:-1)*(e.shiftKey?stride:1))
+ }else if(['Digit1','Digit2'].includes(e.code))switchStock(+e.code.slice(-1)-1)
+ return
+}
+if(duel){if(e.code==='Digit1'||e.code==='Digit2')switchStock(Number(e.code.at(-1))-1);if(['KeyF','KeyJ'].includes(e.code)){e.preventDefault();if(!e.repeat)smash(e.code==='KeyF'?0:1)}return}
+ if(!(run&&keys.includes(e.code))&&!e.repeat&&/^Key/.test(e.code)){seq=(seq+e.code.slice(3)).slice(-6);if(seq.endsWith('LAIRE')||seq.endsWith('LA'))return;if(seq==='LAIREN'){seq='';lab();return}}
  if(!run)return
  let i=keys.indexOf(e.code);if(i<0)return
  e.preventDefault();if(e.repeat)return
@@ -544,15 +580,34 @@ function kChart(rows,w,h,ref,tiny=false){
 let online=false,mySeat=0,room='',poller,netEpoch=0,stamp=0,ver=-1,netState,offset=0,sending=false,painted='',lastSync=0
 let myKey=sessionStorage.getItem('ms-seat')||Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')
 sessionStorage.setItem('ms-seat',myKey)
+let prevSimple
+let orderNodes=[$('directions'),$('advanced'),$('keysHint'),$('gear'),$('trade').parentElement]
+const dock=document.createElement('div');dock.id='onlineOrders';dock.className='box';dock.hidden=true;$('arena').after(dock)
+function drawOrders(){
+ let a=netState.ps[mySeat],holding=!!a.entry
+ if(holding){L=a.lev;wantShort=a.short;$('size').value=String(a.margin/a.cash).replace(/^0\./,'.')}
+ $('mult').textContent=L+'×';$('slider').value=levels.indexOf(L)
+ for(let id of ['slider','minus','plus','size','side','longSide'])$(id).disabled=holding
+ $('side').textContent='↘ 放空';$('longSide').setAttribute('aria-pressed',String(!wantShort));$('side').setAttribute('aria-pressed',String(wantShort))
+ $('directionText').textContent=holding?'持倉中 · 倍率鎖定':wantShort?'先賣後買':'先買後賣'
+ $('buy').disabled=!duel||(holding?!a.short:wantShort);$('sell').disabled=!duel||(holding?a.short:!wantShort)
+ $('buy').textContent=a.short?'買入平倉':'買入';$('sell').textContent=holding&&!a.short&&!simple?'賣出平倉':!holding&&wantShort?'賣出做空':'賣出'
+ $('pos').textContent=holding?(a.short?'空單':'持股')+' · 成本 '+(a.entry/10000).toFixed(2):'空手 · '+(wantShort?'賣出':'買入')+'後可敲盤'
+ $('info').textContent='本金 $'+fmt(a.cash)+' · 浮動 '+signed(a.money-a.cash)
+ $('free').textContent=fmt(Math.max(0,a.cash-a.margin+Math.min(0,a.money-a.cash)));$('locked').textContent=fmt(a.margin);$('maint').textContent=fmt(a.lev>1||a.short?a.margin*.5:0);$('floating').textContent=signed(a.money-a.cash)
+ $('advancedTitle').textContent='資金明細';$('kind').textContent='投入資金'
+}
 function dropNet(){
+ if(online){simple=prevSimple;styleUI();choose();for(let el of orderNodes)$('payout').parentElement.append(el);dock.hidden=true;for(let id of ['side','longSide'])$(id).disabled=false}
+
  clearTimeout(poller);netEpoch++;online=duel=sending=false;room='';ver=-1;stamp=lastSync=0;painted='';netState=null
  cancelAnimationFrame(timerId);$('arena').style.display='';$('roomLine').hidden=true
 }
-window.addEventListener('hashchange',()=>{if(!online&&!$('roomPick').hidden)$('roomCode').value=new URLSearchParams(location.hash.slice(1)).get('room')||''});function rooms(){
+window.addEventListener('hashchange',()=>{if(online&&['left','end'].includes(netState?.phase))rooms();if(!online&&!$('roomPick').hidden)$('roomCode').value=new URLSearchParams(location.hash.slice(1)).get('room')||''});function rooms(){
  dropNet();$('roomPick').hidden=false;$('battle').hidden=true;$('notice').textContent='房號可用 4～10 碼英文字母或數字。留空會自動產生。'
  $('roomCode').value=new URLSearchParams(location.hash.slice(1)).get('room')||''
 }
-$('localMode').onclick=()=>{$('roomPick').hidden=true;$('battle').hidden=false;initArena()}
+$('localMode').onclick=()=>{styleUI(true);$('ruleNote').textContent='同機街機 · F / J 雙人敲盤';$('roomPick').hidden=true;$('battle').hidden=false;initArena()}
 $('hostRoom').onclick=()=>enterNet('create',$('newRoom').value.trim().toUpperCase())
 $('joinRoom').onclick=()=>enterNet('join',$('roomCode').value.trim().toUpperCase())
 $('copyRoom').onclick=async()=>{
@@ -561,7 +616,7 @@ $('copyRoom').onclick=async()=>{
 }
 $('leaveRoom').onclick=()=>{if(!confirm('離開會結束這場對戰，確定離開？'))return;postNet('leave');history.replaceState(null,'',location.pathname+'?mode=duel');rooms()}
 async function postNet(action,data={}){
- const res=await fetch('/api/room',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,code:room,key:myKey,...data}),signal:AbortSignal.timeout(8000)})
+ const res=await fetch('/api/room',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({easy:simple,action,code:room,key:myKey,...data}),signal:AbortSignal.timeout(8000)})
  return await res.json()
 }
 async function enterNet(action,code){
@@ -572,11 +627,11 @@ async function enterNet(action,code){
  let start=Date.now(),out=await postNet('join');if(epoch!==netEpoch)return
  if(out.error){$('notice').textContent=out.error;return}
  if(!out.g)throw Error()
- online=true;mySeat=out.i;initArena();focusStock=mySeat
+ prevSimple=simple;simple=!!out.g.easy;styleUI(true);online=true;mySeat=out.i;initArena();L=1;wantShort=false;$('size').value=simple?'1':'.5';dock.hidden=false;dock.append(...orderNodes);focusStock=mySeat
  $('roomPick').hidden=true;$('battle').hidden=false;$('roomLine').hidden=false;$('copyRoom').textContent='複製邀請'
  $('roomID').textContent='房號 '+room+' · 你是玩家 '+(mySeat+1)
  history.replaceState(null,'',location.pathname+'?mode=duel#room='+room)
- $('arena').style.display='block';players[1-mySeat].el.hidden=true;players[mySeat].pad.innerHTML=players[mySeat].pad.innerHTML.replace(/\[ [FJ] \]/,'[ 空白鍵 ]')
+ $('arena').style.display='block';players[1-mySeat].el.hidden=true;players[mySeat].pad.innerHTML=players[mySeat].pad.innerHTML.replace(/\[ [FJ] \]/,'[ '+label(keys[2])+' ]')
  let a=players[mySeat];a.pin=a.pad.querySelector('i');a.zone=a.pad.querySelector('em')
  acceptNet(out,start);netFrame();pollNet(epoch)
  }catch{if(epoch===netEpoch)$('notice').textContent='連線失敗，請使用公開網站再試一次。'}
@@ -603,7 +658,7 @@ function acceptNet({g,i,now,version},start){
  painted=tag;players.forEach((p,j)=>{let {zone,...state}=g.ps[j];Object.assign(p,state)})
  graphDuel();clockDay(g.tick)
  }
- let mine=players[i]
+ drawOrders();let mine=players[i]
  mine.el.querySelector('em').style.left=(a.zone-.22)*100+'%';mine.el.querySelector('output').textContent=a.msg
  $('match').hidden=i!==0||!['ready','close','end'].includes(g.phase)
  $('match').textContent=g.phase==='close'?'下一輪':g.phase==='end'?'重新對戰':'開始對戰'
@@ -613,7 +668,7 @@ function acceptNet({g,i,now,version},start){
 function netFrame(){
  if(!online)return
  let a=players[mySeat],t=Date.now()+offset,elapsed=t-netState.start
- a.pad.disabled=!duel||elapsed<0||sending||t<a.last||Date.now()-lastSync>6000
+ a.pad.disabled=!netState.ps[mySeat].entry||!duel||elapsed<0||sending||t<a.last||Date.now()-lastSync>6000
  if(duel){
  if(elapsed<0)$('verdict').textContent='即將開盤 · '+Math.ceil(-elapsed/1000)
  a.point=1-Math.abs((Math.max(0,elapsed)/950+mySeat)%2-1);a.pin.style.left='calc('+a.point*100+'% - 2px)'
@@ -621,7 +676,7 @@ function netFrame(){
  timerId=requestAnimationFrame(netFrame)
 }
 async function netHit(){
- let a=players[mySeat];if(!duel||sending||a.pad.disabled)return
+ let a=players[mySeat];if(!netState.ps[mySeat].entry){toast('先建立持倉才能敲盤');return}if(!duel||sending||a.pad.disabled)return
  sending=true;feedback(a.pad);beep(480)
  await sendNet('hit',{seq:a.seq+1,attack:focusStock!==mySeat,at:Math.round(Date.now()+offset)})
  sending=false
@@ -651,9 +706,9 @@ function clockDay(t){
  $('day').textContent='第 '+roundNo+' 輪';$('duelTime').textContent=stamp(540+Math.floor(t*.9))+' ｜ 剩 '+stamp(600-t);$('sessionBar').value=t
 }
 function graphDuel(){
- players.forEach((a,i)=>{let tab=$('stock'+i);tab.textContent='玩家 '+(i+1)+' · $'+fmt(a.money);tab.setAttribute('aria-pressed',String(i===focusStock));a.el.querySelector('span').textContent=i===focusStock?'救市':'攻擊'})
- let a=players[focusStock],net=a.money-a.ref*10000
- $('quote').innerHTML='<span>玩家 '+(focusStock+1)+' 資金<b>'+fmt(a.money)+'</b></span><span>本輪損益<b style="color:'+(net>=0?'#51dfa2':'#ff6587')+'">'+(net>0?'+':'')+fmt(Math.round(net))+'</b></span><span>成交價<b>'+(a.money/10000).toFixed(2)+'</b></span>'
+ players.forEach((a,i)=>{let tab=$('stock'+i);tab.textContent='玩家 '+(i+1)+' · $'+fmt(a.money);tab.setAttribute('aria-pressed',String(i===focusStock));a.el.querySelector('span').textContent=i===focusStock?(online&&a.short?'壓低':'救市'):'攻擊'})
+ let a=players[focusStock],net=online?a.money-a.cash:a.money-a.ref*10000
+ $('quote').innerHTML='<span>玩家 '+(focusStock+1)+' 資金<b>'+fmt(a.money)+'</b></span><span>'+(online?'浮動損益':'本輪損益')+'<b style="color:'+(net>=0?'#51dfa2':'#ff6587')+'">'+(net>0?'+':'')+fmt(Math.round(net))+'</b></span><span>成交價<b>'+((a.price??a.money)/10000).toFixed(2)+'</b></span>'
  for(let small of [false,true]){
  let el=$(small?'miniK':'bigK'),i=small?1-focusStock:focusStock,b=players[i],w=small?300:850,h=small?120:300
  el.innerHTML=(small?'<small>玩家 '+(i+1)+' ↩</small>':'')+'<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+kChart(b.rows,w,h,b.ref,small)+'</svg>'
@@ -740,11 +795,11 @@ for(let k of ['db','de','ds','demoQ'])$(k).onclick=()=>{
 }
 $('again').onclick=()=>teach(0)
 $('tryShort').onclick=()=>teach(3)
-function page(id){
+function page(id){styleUI(id==='game'||id==='guide');$('ruleBar').hidden=id==='guide';
  if(id==='guide'&&$('guide').hidden)teach(0)
  if(id==='landing'){pendingShort=false;requestAnimationFrame(paintTape)}
 
- if(id==='multi'&&!test)return;duel=false;cancelAnimationFrame(timerId);if(id==='multi')rooms();else if(online)dropNet();$('testBtn').textContent=test?'退出測試':'開啟測試';$('testBtn').setAttribute('aria-pressed',String(test));document.body.classList.toggle('onMenu',id==='landing');$('halo').style.opacity=0;if(id==='home')queueMicrotask(rescue)
+ duel=false;cancelAnimationFrame(timerId);if(id==='multi')rooms();else if(online)dropNet();$('testBtn').textContent=test?'退出測試':'開啟測試';$('testBtn').setAttribute('aria-pressed',String(test));document.body.classList.toggle('onMenu',id==='landing');$('halo').style.opacity=0;if(id==='home')queueMicrotask(rescue)
  for(const name of ['landing','home','guide','multi','game'])$(name).hidden=name!==id
  $('party').disabled=false;$('soon').textContent='跨裝置連線'
  $('menuStatus').textContent=test?'●　測試模式　/　TEST':'●　MARKET SMASH　/　03:00'
@@ -757,11 +812,11 @@ function page(id){
 }
 $('ticker').innerHTML=stocks.map(a=>'<span>'+a[1]+'<i>$'+a[2].toFixed(2)+'</i></span>').join('')
 $('solo').onclick=$('practice').onclick=()=>page('home')
-$('party').onclick=()=>{if(!test)$('toggle').click();page('multi')}
+$('party').onclick=()=>page('multi')
 $('how').onclick=()=>page('guide')
 $('options').onclick=()=>$('prefs').click()
 $('volume').onclick=()=>{$('sound').click();$('volume').textContent=$('sound').textContent}
-$('config').addEventListener('close',()=>{if(!$('guide').hidden)page('guide')})
+$('config').addEventListener('close',()=>{if(online){let a=players[mySeat];for(let n of a.pad.childNodes)if(n.nodeType===3&&n.nodeValue.includes('['))n.nodeValue=n.nodeValue.replace(/\[.*?\]/,'[ '+label(keys[2])+' ]')}if(!$('guide').hidden)page('guide')})
 document.querySelectorAll('.back').forEach(b=>b.onclick=()=>page('landing'))
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  const halo=$('halo')

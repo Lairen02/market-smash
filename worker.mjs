@@ -1,29 +1,41 @@
+function settleTrade(p){
+ p.cash=p.money;p.entry=0;p.margin=0;p.short=false
+}
+function orderTrade(p,sell,lev,size,short){
+ if(p.entry){if(sell!==p.short)settleTrade(p);return}
+ if(sell!==short)return
+ p.entry=p.price;p.lev=lev;p.margin=p.cash*size;p.short=short
+}
+function mark(p){
+ p.money=Math.max(0,Math.round(p.cash+(p.entry?(p.price-p.entry)*p.margin*p.lev/p.entry*(p.short?-1:1):0)))
+ if(p.entry&&(p.short||p.lev>1)&&p.money<=p.margin/2){settleTrade(p);p.msg='已強制平倉'}
+}
 const reply=data=>Response.json(data,{headers:{'Cache-Control':'no-store'}})
-const createPlayer=()=>({money:1000000,ref:100,last:0,zone:.5,seq:0,msg:'準備就緒',rows:Array.from({length:36},(_,i)=>{let c=100+(35-i)*.07*Math.sin(i),o=i?100+(36-i)*.07*Math.sin(i-1):100;return {o,c,h:Math.max(o,c)+.15,l:Math.min(o,c)-.15}})})
+const createPlayer=()=>({cash:1000000,price:1000000,entry:0,margin:0,lev:1,short:false,money:1000000,ref:100,last:0,zone:.5,seq:0,msg:'準備就緒',rows:Array.from({length:36},(_,i)=>{let c=100+(35-i)*.07*Math.sin(i),o=i?100+(36-i)*.07*Math.sin(i-1):100;return {o,c,h:Math.max(o,c)+.15,l:Math.min(o,c)-.15}})})
 function move(p,d){
- p.money=Math.max(0,p.money+d)
- let b=p.rows.at(-1);b.c=p.money/10000;b.h=Math.max(b.h,b.c);b.l=Math.min(b.l,b.c)
+ p.price=Math.max(0,p.price+d);mark(p)
+ let b=p.rows.at(-1);b.c=p.price/10000;b.h=Math.max(b.h,b.c);b.l=Math.min(b.l,b.c)
 }
 function advance(g,now){
  const rnd=()=>((g.seed=(Math.imul(g.seed,1664525)+1013904223)>>>0)/4294967296)
  while(g.phase==='live'&&g.tick<Math.floor((now-g.start)/1000)){
   g.tick++
   for(const p of g.ps){
-   let c=p.money/10000;p.rows.shift();p.rows.push({o:c,c,h:c,l:c})
-   move(p,Math.round((rnd()-.52)*14000)-(rnd()<.018?28000:0))
+   let c=p.price/10000;p.rows.shift();p.rows.push({o:c,c,h:c,l:c})
+   move(p,g.easy?Math.round((rnd()-.48)*32000)-(rnd()<.035?75000:0):Math.round((rnd()-.52)*14000)-(rnd()<.018?28000:0))
   }
-  if(g.ps.some(p=>!p.money))g.phase='end'
+  if(g.ps.some(p=>!p.money||!p.price))g.phase='end'
   else if(g.tick>=600)g.phase='close'
  }
 }
 async function api(req,db){
  if(req.method!=='POST'||!req.headers.get('content-type')?.startsWith('application/json'))return reply({error:'請重新開啟遊戲'})
- const {action,code,key,seq,attack,at}=await req.json()
+ const {action,code,key,seq,attack,at,easy,lev,size,short}=await req.json()
  if(!/^[a-f0-9]{32}$/.test(key))return reply({error:'裝置識別失敗'})
  const query=(sql,...args)=>db.prepare(sql).bind(...args)
  if(action==='create'){
   if(code!==''&&!/^[A-Z0-9]{4,10}$/.test(code))return reply({error:'房號限 4～10 碼英文字母或數字'})
-  const id=code||crypto.randomUUID().replaceAll('-','').slice(0,10).toUpperCase(),g={ps:[createPlayer(),createPlayer()],phase:'wait',tick:0,start:0,round:1,seed:Date.now()>>>0}
+  const id=code||crypto.randomUUID().replaceAll('-','').slice(0,10).toUpperCase(),g={easy:easy===true,ps:[createPlayer(),createPlayer()],phase:'wait',tick:0,start:0,round:1,seed:Date.now()>>>0}
   await query('DELETE FROM rooms WHERE expires < ?',Date.now()).run()
   let created=await query('INSERT OR IGNORE INTO rooms VALUES(?,?,?,0,?,?)',id,key,'',JSON.stringify(g),Date.now()+14400000).run()
   if(!created.meta.changes)return reply({error:'這個房號已有人使用，請換一組或直接加入'})
@@ -36,23 +48,28 @@ async function api(req,db){
   let g=JSON.parse(r.state),i=key===r.host?0:key===r.guest?1:-1,write=false
   if(i<0&&action==='join'&&!r.guest&&g.phase==='wait'){i=1;r.guest=key;g.phase='ready';write=true}
   if(i<0)return reply({error:'房間已滿或已離開'})
-  let old=g.phase;advance(g,now);write=write||old!==g.phase
+  for(let x of g.ps)if(x.price==null)Object.assign(x,{price:x.money,cash:x.money,entry:0,margin:0,lev:1,short:false});let old=g.phase;advance(g,now);write=write||old!==g.phase
   if(action==='leave'&&!['end','left'].includes(g.phase)){g.phase='left';write=true}
   if(action==='start'&&i===0&&['ready','close','end'].includes(g.phase)){
    if(g.phase==='end'){g.ps=[createPlayer(),createPlayer()];g.round=1}
    else if(g.phase==='close')g.round++
    g.start=now+2500;g.tick=0;g.phase='live';write=true
-   for(let p of g.ps){let c=p.ref=p.money/10000;p.rows.shift();p.rows.push({o:c,c,h:c,l:c});p.msg='瞄準金色';p.last=0}
+   for(let p of g.ps){if(!p.price)p.price=1000000;let c=p.ref=p.price/10000;if(g.easy)orderTrade(p,false,1,1,false);p.rows.shift();p.rows.push({o:c,c,h:c,l:c});p.msg='瞄準金色';p.last=0}
   }
   let p=g.ps[i]
-  if(action==='hit'&&g.phase==='live'&&Number.isSafeInteger(seq)&&seq===p.seq+1&&Number.isFinite(at)&&at>=g.start&&at>=now-2000&&at<=now+250&&at>=p.last){
-   let gap=Math.abs(1-Math.abs(((at-g.start)/950+i)%2-1)-p.zone),good=gap<.22,gold=gap<.0704,amt=gold?40000:20000
-   let d=!good?-10000:attack?-amt:Math.min(amt,Math.max(0,Math.round(p.ref*10000)-p.money))
-   move(good&&attack?g.ps[1-i]:p,d)
-   p.msg=!good?'失手 −10,000':!d?'已回到開盤價':(gold?'完美 ':'命中 ')+(attack?'攻擊 −':'救市 +')+Math.abs(d).toLocaleString('en-US')
-   p.last=at+(good?700:950);p.seq++;p.zone=.23+Math.random()*.54;write=true
-   if(g.ps.some(x=>!x.money))g.phase='end'
+  if((action==='buy'||action==='sell')&&g.phase==='live'&&now>=g.start&&[1,2,4,5,10,25,50,100,150,200,250,300,350,400,450,500].includes(lev)&&[.25,.5,1].includes(size)){
+   orderTrade(p,action==='sell',g.easy?1:lev,g.easy?1:size,!g.easy&&short===true);write=true
   }
+  if(action==='hit'&&p.entry&&g.phase==='live'&&Number.isSafeInteger(seq)&&seq===p.seq+1&&Number.isFinite(at)&&at>=g.start&&at>=now-2000&&at<=now+250&&at>=p.last){
+   let gap=Math.abs(1-Math.abs(((at-g.start)/950+i)%2-1)-p.zone),good=gap<.22,gold=gap<.0704,amt=gold?40000:20000
+   let back=Math.round(p.ref*10000)-p.price
+   let d=!good?(p.short?10000:-10000):attack?(g.ps[1-i].short?amt:-amt):p.short?Math.max(-amt,Math.min(0,back)):Math.min(amt,Math.max(0,back))
+   move(good&&attack?g.ps[1-i]:p,d)
+   p.msg=!good?'失手 · 反向 1 元':!d?'已回到開盤價':(gold?'完美 ':'命中 ')+(attack?'攻擊 ':'救市 ')+(d>0?'+':'−')+(Math.abs(d)/10000).toFixed(2)+' 元'
+   p.last=at+(good?700:950);p.seq++;p.zone=.23+Math.random()*.54;write=true
+   if(g.ps.some(x=>!x.money||!x.price))g.phase='end'
+  }
+  if(write&&['end','close'].includes(g.phase))for(let x of g.ps){if(!x.price)x.money=0;settleTrade(x)}
   if(write){
    let result=await query('UPDATE rooms SET guest=?,state=?,rev=rev+1,expires=? WHERE code=? AND rev=?',r.guest,JSON.stringify(g),now+14400000,code,r.rev).run()
    if(!result.meta.changes)continue
