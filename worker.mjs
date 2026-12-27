@@ -20,7 +20,7 @@ function mark(p){
  if(p.entry&&(p.short||p.lev>1)&&p.money<=p.margin/2){settleTrade(p);p.msg='已強制平倉'}
 }
 const reply=data=>Response.json(data,{headers:{'Cache-Control':'no-store'}})
-const createPlayer=()=>({cash:1000000,price:1000000,entry:0,margin:0,lev:1,short:false,money:1000000,ref:100,last:0,zone:.5,seq:0,msg:'準備就緒',rows:Array.from({length:36},(_,i)=>{let c=100+(35-i)*.07*Math.sin(i),o=i?100+(36-i)*.07*Math.sin(i-1):100;return {o,c,h:Math.max(o,c)+.15,l:Math.min(o,c)-.15}})})
+const createPlayer=()=>({cash:1000000,price:1000000,entry:0,margin:0,lev:1,short:false,money:1000000,ref:100,last:0,zone:.5,seq:0,msg:'準備就緒',rows:Array.from({length:36},(_,i)=>{let c=100+(35-i)*.008*Math.sin(i),o=i?100+(36-i)*.008*Math.sin(i-1):100;return {o,c,h:Math.max(o,c)+.15,l:Math.min(o,c)-.15}})})
 function move(p,d){
  p.price=Math.max(0,p.price+d);mark(p)
  let b=p.rows.at(-1);b.c=p.price/10000;b.h=Math.max(b.h,b.c);b.l=Math.min(b.l,b.c)
@@ -31,7 +31,11 @@ function advance(g,now){
   g.tick++
   for(const p of g.ps){
    let c=p.price/10000;p.rows.shift();p.rows.push({o:c,c,h:c,l:c})
-   move(p,g.easy?Math.round((rnd()-.48)*32000)-(rnd()<.035?75000:0):Math.round((rnd()-.52)*14000)-(rnd()<.018?28000:0))
+   let ramp=Math.min(1,g.tick/60)
+   let noise=(rnd()+rnd()-1)*(g.easy?8200:5900)*(.24+.76*ramp)
+   let event=g.tick>45&&rnd()<.012?(rnd()<.5?-1:1)*17000:0
+   let drift=Math.max(-900,Math.min(900,(p.ref*10000-p.price)*.003))
+   move(p,Math.round(noise+event+drift))
   }
   if(g.ps.some(p=>!p.money||!p.price))g.phase='end'
   else if(g.tick>=600)g.phase='close'
@@ -65,11 +69,11 @@ async function api(req,db){
   if(i<0)return reply({error:'房間已滿或已離開'})
   for(let x of g.ps)if(x.price==null)Object.assign(x,{price:x.money,cash:x.money,entry:0,margin:0,lev:1,short:false});let old=g.phase;advance(g,now);write=write||old!==g.phase
   if(action==='leave'&&!['end','left'].includes(g.phase)){g.phase='left';write=true}
-  if(action==='start'&&i===0&&['ready','close','end'].includes(g.phase)){
-   if(g.phase==='end'){g.ps=[createPlayer(),createPlayer()];g.round=1}
+  if(action==='start'&&old===g.phase&&i===0&&['ready','close','end'].includes(g.phase)){
+   if(g.phase==='end'){g.ps=g.ps.map(old=>{let cash=old.money||1000000;return {...createPlayer(),cash,money:cash}});g.round=1}
    else if(g.phase==='close')g.round++
-   g.start=now+5500;g.tick=0;g.phase='live';write=true
-   for(let p of g.ps){if(!p.price)p.price=1000000;let c=p.ref=p.price/10000;if(g.easy)orderTrade(p,false,1,1,false);p.rows.shift();p.rows.push({o:c,c,h:c,l:c});p.msg='瞄準金色';p.last=0}
+   g.start=now+2400;g.tick=0;g.phase='live';write=true
+   for(let p of g.ps){if(!p.price)p.price=1000000;let c=p.ref=p.price/10000;if(g.easy)orderTrade(p,false,1,1,false);p.rows.shift();p.rows.push({o:c,c,h:c,l:c});p.msg='瞄準金色';p.last=0;p.hit=null}
   }
   let p=g.ps[i]
   if(action==='gear'&&g.easy&&g.phase==='live'&&Number.isInteger(pct)&&pct>=1&&pct<=500){
@@ -84,6 +88,12 @@ async function api(req,db){
    let gap=Math.abs(1-Math.abs(((at-g.start)/950+i)%2-1)-p.zone),good=gap<.22,gold=gap<.0704,amt=gold?40000:20000
    let back=Math.round(p.ref*10000)-p.price
    let d=!good?(p.short?10000:-10000):attack?(g.ps[1-i].short?amt:-amt):p.short?Math.max(-amt,Math.min(0,back)):Math.min(amt,Math.max(0,back))
+   if(good&&attack){
+    let victim=g.ps[1-i],recent=now-(victim.hit?.time||0)<2600
+    let scale=(.25+.75*Math.min(1,g.tick/75))*(recent?.45:1)*Math.max(.3,Math.min(1,victim.price/1000000))
+    d=Math.round(d*scale)
+    victim.hit={time:now,delta:d,gold}
+   }
    move(good&&attack?g.ps[1-i]:p,d)
    p.msg=!good?'失手 · 反向 1 元':!d?'已回到開盤價':(gold?'完美 ':'命中 ')+(attack?'攻擊 ':'救市 ')+(d>0?'+':'−')+(Math.abs(d)/10000).toFixed(2)+' 元'
    p.last=at+(good?700:950);p.seq++;p.zone=.23+Math.random()*.54;write=true
