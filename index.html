@@ -76,10 +76,92 @@ summary{cursor:pointer;color:#c5d2e7}#advanced{margin:8px 0 12px;font-size:14px}
 #lineup article.vacant{opacity:.55;border-style:dashed}#lineup i{font:bold italic clamp(34px,6vw,64px) monospace}#lineup b{font-size:clamp(16px,2.8vw,25px);color:white;overflow-wrap:anywhere}#lineup span{font-size:13px}#lineup strong{font:bold italic 20px monospace}
 #lobbyRule{color:#a5b8ce}#battle.waitRoom #match{width:min(100%,360px)}#iris{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:#060d1bcc;text-align:center;backdrop-filter:blur(4px)}
 #iris[hidden],#seats[hidden]{display:none!important}#targetCard{padding:16px;color:white}#targetCard h2{font-size:20px;color:var(--l);letter-spacing:5px}#targetCard strong{font-size:clamp(24px,5vw,54px);font-style:italic}#missionHelp{font-size:clamp(14px,2vw,18px);line-height:1.75}#countIn{display:block;font:bold 52px monospace;color:var(--l)}
-</style>
+html:has(dialog[open]),body:has(dialog[open]){overflow:hidden!important;overscroll-behavior:none}
+dialog{overscroll-behavior:contain;max-height:88dvh;overflow:auto}
+#updates[open]{display:flex;flex-direction:column;max-height:min(82dvh,600px);width:min(92vw,500px);overflow:hidden;padding:16px}
+#updates h2{margin:0;font-size:21px}#updates .row{flex:none;padding-bottom:10px}
+#versions{min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding-right:8px}
+#versions article:first-child b{font-size:19px}#versions p{font-size:15px}#versions article:first-child{background:#bdff5010;padding:12px;border-radius:10px}
+#readNews{color:#101820;background:var(--l);font-weight:bold}
+#helpBtn{display:none}#helpText{line-height:1.7}
+#trainer .goal{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0;color:#c1ff53;font-size:14px}
+#trainer .goal span{padding:6px 9px;background:#223246;border-radius:7px}#trainer #coach{min-height:42px;color:#ffd471;font-size:14px;margin:6px 0}
+#trainer h2{color:#fff}#trainer #hint{min-height:0}#trainer #demoQ.next{background:#19273a;color:#fff;outline:2px solid var(--l)}
+#trainer .actions button:not(:disabled){border-color:#9cd457}#trainer .actions button:disabled{opacity:.35}
+#trainer #demoQ:disabled #demoTrack{display:none}#trainer #demoQ:disabled{opacity:.85}
+#trainer #tryShort{color:#96defb}#trainer .actions{margin-bottom:8px}
+@media(max-width:760px),(max-height:520px) and (pointer:coarse){
+ main{padding:0 10px max(4px,env(safe-area-inset-bottom));width:100%;max-width:none}
+ header{height:43px;gap:4px}header button,#ruleBar button{font-size:12px;padding:7px 9px;min-height:32px}header strong{font-size:0}header strong:after{content:'敲盤！';font-size:15px}
+ #ruleBar{margin:4px 0;gap:5px;flex-wrap:nowrap}#ruleBar div{padding:2px}#ruleNote{display:none}#helpBtn{display:block}#bulletin{margin-left:auto}
+ .back,#localMode{margin:5px 0}#hub{padding:1dvh 2%;gap:2dvh;min-height:0}#hero svg{max-height:17dvh}#hero h1{font-size:clamp(48px,8dvh,79px);margin:0 0 6px}#hero p{font-size:12px}
+ #hub nav{gap:1.6dvh}#hub nav button{padding:clamp(8px,1.6dvh,16px) 12px;font-size:16px;min-height:0}#ticker{margin:1dvh 0;padding:9px 0}
+ #home section{min-height:0;margin:4px 0;padding:0}#home section h1,#home section p,#home section svg,#home>small,#shortHelp,#game>small,#webRules,#deskRules{display:none!important}
+ #balance{display:inline;margin:0}#home h2,#game h2,#roomPick h2{font-size:18px;margin:4px 0}#cards{gap:7px;margin:5px 0}
+ #cards .card{padding:9px}#cards .card svg{height:clamp(22px,5dvh,46px);margin:3px 0}#cards .card b{font-size:16px}
+ #home .box{padding:8px;margin:6px 0;gap:6px}#home .box label{display:flex;align-items:center;gap:10px}#home #nick{width:150px;padding:6px}#home #start{padding:10px;font-size:16px}#risk{font-size:12px;margin:4px 0}
+ #roomPick .box{padding:12px;margin:6px 0}#roomPick>h2{display:inline-block;margin-left:10px}#roomPick>small{display:block}#roomPick p{margin:7px 0;font-size:13px}#roomPick input{padding:8px;font-size:16px}#roomPick .box h2{margin:4px 0 8px}
+ #game .box,#multi .box{margin:4px 0;padding:7px}#game #time{font-size:18px}progress{display:block;height:4px}
+ #game #plot{margin:4px 0}#game #chart{height:clamp(130px,calc(100dvh - 465px),40dvh);min-height:0}
+ .easy #game #chart{height:clamp(145px,calc(100dvh - 405px),46dvh)}
+ #game #spread,#game #news{font-size:11px;line-height:1.3;margin:3px 0;padding:2px 0}
+ #game #q{padding:7px;margin:3px 0}#game #track{margin:6px 0 2px;height:16px}#directions,#gear,#trade{gap:5px;margin:3px 0}
+ #directions button,#onlineOrders #directions button{padding:6px;font-size:12px}#directionText{font-size:11px}
+ #advanced{margin:0;font-size:12px}#advanced summary{padding:4px 0}#gear button{min-height:34px;padding:6px}#gear #slider{height:32px}#gear #mult{min-width:36px}
+ #trade button,#size{padding:9px 5px;font-size:14px}#info,#onlineOrders #info{font-size:11px}#pos,#onlineOrders #pos{font-size:12px}#game .wrap,#onlineOrders .wrap{gap:0}
+ #roomLine .row{margin:3px 0;gap:3px}#roomLine button{font-size:12px;padding:6px}#roomID{font-size:12px}#roomLine:not([hidden])~.row{margin:3px 0}
+ #tabs{margin:4px 0}#tabs button{padding:6px 2px}#boards{height:clamp(105px,calc(100dvh - 535px),34dvh);margin-top:4px}
+ .easy #boards{height:clamp(115px,calc(100dvh - 475px),38dvh)}
+ #arena{margin-top:4px}#arena .lane{padding:4px 6px}#arena .lane button{padding:4px 6px}#arena .rail{height:16px;margin:5px 0 8px}#arena .rail i{height:24px}
+ #arena output{margin:2px 0}#verdict{margin:4px 0;font-size:12px}#match{padding:10px}
+ #guide .back{margin:4px 0}#trainer{padding:10px;margin:4px auto}#steps{margin:0 0 5px}#trainer h2{font-size:19px;margin:4px 0}#trainer #hint{line-height:1.45;margin:4px 0}#demoGraph{height:clamp(70px,15dvh,115px)}
+ #trainer #demoQ{margin:7px 0;padding:8px}#trainer .actions button{padding:10px 1px}#guide details{margin:4px 0;padding:7px;font-size:13px}
+ #guide details[open],#advanced[open]{max-height:20dvh;overflow:auto;overscroll-behavior:contain}
+}
+@media(max-height:570px) and (orientation:landscape) and (pointer:coarse){main{width:min(100%,760px)}#hub{grid-template-columns:1fr 1fr}#hero svg{max-height:32dvh}#hero h1{font-size:48px}}
+@media(max-width:760px){
+ #game #trade,#onlineOrders #trade{min-width:100%;margin:0}#game #trade button,#onlineOrders #trade button{padding:8px;white-space:nowrap;min-height:36px;font-size:14px}
+ #game .wrap>div:first-child,#onlineOrders .wrap>div:first-child{display:flex;align-items:center;justify-content:space-between;width:100%;gap:4px;margin-bottom:4px}#game .wrap br,#onlineOrders .wrap br{display:none}
+ #game #news{position:absolute;z-index:3;top:4px;left:4px;right:4px;pointer-events:none;background:#241927ee;text-align:center}
+ #game #plot{position:relative}#game #chart{height:clamp(125px,calc(100dvh - 488px),38dvh)}.easy #game #chart{height:clamp(140px,calc(100dvh - 424px),46dvh)}
+ #multi #boards{height:clamp(98px,calc(100dvh - 550px),34dvh)}.easy #multi #boards{height:clamp(110px,calc(100dvh - 490px),38dvh)}
+ #game:has(#advanced[open]) #chart{height:clamp(95px,calc(100dvh - 550px),34dvh)}
+ #game #info,#onlineOrders #info{font-size:10px;text-align:right}#game #pos,#onlineOrders #pos{font-size:11px}
+ #game #gear,#onlineOrders #gear{margin:0 0 3px}
+ #game #payout{font-size:11px;margin:1px 0;padding:3px}
+}
+@media(max-height:680px) and (max-width:760px){
+ #game #chart{height:clamp(92px,calc(100dvh - 499px),30dvh)}
+ #onlineOrders #info,#game #info{display:none}#game #spread{font-size:10px}
+ #game #gear button,#onlineOrders #gear button{min-height:32px}
+ #game #advanced summary,#onlineOrders #advanced summary{padding:2px 0}
+ #multi #roomLine .row{flex-wrap:nowrap}#roomID{font-size:10px}#roomLine button{white-space:nowrap}
+}
+@media(max-height:610px) and (max-width:760px){
+ header{height:38px}#ruleBar{margin:1px 0}#home #risk,#hero p,#ticker,#game #spread,#roomPick>small{display:none}
+ #cards .card{padding:6px}#home h2{font-size:15px}#game #chart{height:clamp(92px,calc(100dvh - 456px),26dvh)}
+ #trainer .goal{margin:2px 0}#demoGraph{height:65px}#trainer .actions button{padding:7px 1px}
+ #game #q{padding:4px}#game #time{font-size:16px}#game h2{font-size:15px}
+ #game #pos,#onlineOrders #pos{font-size:10px}#onlineOrders #gear,#game #gear{margin:0}
+ #onlineOrders #directions{margin:0}#multi #tabs button{padding:3px 1px}#multi #arena output{margin:0}
+}@media(max-width:760px) and (max-height:610px){
+ body:has(#battle:not([hidden])):not(:has(#seats:not([hidden]))) header{display:none}
+ #multi #tabs button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #multi #quote span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #multi #verdict{margin:1px}
+}
+@media(max-width:760px){#roomLine:not([hidden])~#arena .lane button{font-size:13px}#game #news[hidden]{display:none!important}}
+@media(max-width:760px) and (max-height:610px){
+ #game #chart{height:clamp(94px,calc(100dvh - 420px),29dvh)}
+ #multi #match{margin:0 auto;padding:8px}
+ #multi #battle:not(.waitRoom) #tabs{margin:2px 0}
+ #roomLine[hidden]~#boards{margin:0}
+}
+@media(max-width:760px){#multi #tabs button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#multi #quote span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#updates::backdrop{background:#030913ce}}
+@media(max-width:760px) and (max-height:610px){body:has(#battle:not([hidden])) #ruleBar{margin-top:0}body:has(#battle:not([hidden])) main{padding-top:1px}} </style>
 <aside id="fallback" class="box" style="max-width:500px;margin:12vh auto;line-height:1.8"><strong>MARKET SMASH</strong><h2>敲盤！遊戲尚未啟動</h2><p>檔案預覽可能無法執行遊戲。請先下載，若是 ZIP 檔，請先解壓縮。</p><p>在手機「我的檔案」找到下載的 HTML，選擇「開啟方式」→ Chrome。請確認瀏覽器允許 JavaScript。</p><i>看到四檔股票就可以開始了。</i></aside><main hidden><header><strong><i>▰▰</i> MARKET SMASH</strong><div><button id="prefs">設定</button> <button id="ach">成就</button> <button id="sound">音效 開</button> <button id="rank">♛ 排行榜</button></div></header>
-<div id="ruleBar"><div><button id="easy">簡易</button><button id="pro">複雜</button></div><small id="ruleNote"></small><button id="bulletin">公告</button></div>
-<dialog id="updates"><div class="row"><h2>更新公告</h2><button id="readNews">知道了</button></div><div id="versions"></div></dialog>
+<div id="ruleBar"><div><button id="easy">簡易</button><button id="pro">複雜</button></div><small id="ruleNote"></small><button id="helpBtn">說明</button><button id="bulletin">公告</button></div>
+<dialog id="phoneHelp"><div class="row"><b>玩法說明</b><button id="dismissHelp">關閉</button></div><p id="helpText"></p></dialog><dialog id="updates"><div class="row"><h2>更新公告</h2><button id="readNews">知道了</button></div><div id="versions"></div></dialog>
 
 <div id="landing"><canvas id="tape" aria-hidden="true"></canvas><div id="hub"><div id="hero"><svg role="button" tabindex="0" aria-label="敲擊主畫面的錘子" id="hammer" viewBox="0 0 510 220" fill="none"><defs><pattern id="introGrid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#93baff22"/></pattern><linearGradient id="introLine"><stop stop-color="#c1ff53" stop-opacity="0"/><stop offset="1" stop-color="#c1ff53"/></linearGradient></defs><path fill="url(#introGrid)" d="M0 15h510v190H0z"/><path d="M0 132L80 98 115 150 149 132 181 175 218 150 266 185 331 99 366 122 450 37M408 42L454 32 452 77" stroke="url(#introLine)" stroke-width="9" stroke-linejoin="round"/>
 <g transform="translate(247 120) rotate(-32)" stroke="#080f1b" stroke-width="5"><animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 -10;0 0" dur="3s" repeatCount="indefinite"/><rect x="-179" y="-14" width="170" height="28" rx="7" fill="#8496c8"/><path d="M-166 -12v24m15 -24v24m15 -24v24m15 -24v24m15 -24v24"/><rect x="-51" y="-73" width="108" height="132" rx="15" fill="#689133"/><rect x="-53" y="-79" width="95" height="127" rx="13" fill="#c1ff53"/><path d="M-51 -54H41M-51 23H41"/><path fill="#101823" stroke="none" d="M-10 -44H13L-3 -19H15L-18 14 -9 -10H-26Z"/></g><path stroke="#fff" stroke-width="4" d="M232 180l-30 -4m38 15 -16 12m62 -21 27 4m-34 6 14 17"/></svg><h1>敲盤<i>！</i></h1><p>給我三分鐘，把跌掉的敲回來。</p></div>
@@ -90,10 +172,10 @@ summary{cursor:pointer;color:#c5d2e7}#advanced{margin:8px 0 12px;font-size:14px}
 <button id="how"><b>04</b>新手教學說明<span>跟著練習 →</span></button></nav></div>
 <div id="ticker"></div></div>
 <div id="guide" hidden><div class="row"><button class="back">← 返回主頁</button><small>模擬練習 · 不計入資金</small></div>
-<div id="trainer" class="box"><div id="steps"></div><small id="stepno"></small><h2 id="task"></h2><p id="hint"></p>
+<div id="trainer" class="box"><div id="steps"></div><div class="goal"><strong id="learnGoal"></strong><span id="positionDemo"></span></div><small id="stepno"></small><h2 id="task"></h2><p id="hint"></p>
 <div id="demoGraph"><svg id="tutorialK" viewBox="0 0 400 105" preserveAspectRatio="none"></svg><b id="demoPrice"></b></div>
 <button id="demoQ"><span id="demoLabel"></span><div id="demoTrack"><i></i></div></button>
-<div class="actions"><button id="dl">現股</button><button id="ds">放空</button><button id="db">買入</button><button id="de">賣出</button></div><div class="row"><button id="again">重練</button><button id="tryShort">練習放空 →</button><button class="go" id="practice">玩單人模式 →</button></div></div>
+<p id="coach" role="status"></p><div class="actions"><button id="dl">現股</button><button id="ds">放空</button><button id="db">買入</button><button id="de">賣出</button></div><div class="row"><button id="again">重練</button><button id="tryShort">練習放空 →</button><button class="go" id="practice">玩單人模式 →</button></div></div>
 <details class="box"><summary>快捷鍵與進階規則</summary><p id="lesson"></p><p>平穩期誤敲 6 次會凍結 3 秒。紅、綠、金分別回補這段最大跌幅的 3%、10%、20%。</p><p>簡易版 100% 為 1 倍，500% 為 5 倍，持股時可調整。複雜版成交後鎖定。權益降到初始保證金一半時強制平倉。持倉時本金不變，預估損益會隨市場變動。平倉、強平或收盤後才更新本金。收盤資金帶到下一局，歸零後補回 100 萬。</p></details></div>
 <div id="multi" hidden>
 <div id="roomPick"><button class="back">← 主頁</button><h2>雙人敲盤</h2><small>房主在上方選擇玩法。加入房間時自動同步。</small><div class="box"><small>ONLINE　｜　每輪 10 分鐘</small><h2>與朋友連線</h2><label>玩家暱稱　<input id="aliasName" maxlength="12" autocomplete="nickname" style="text-transform:none" placeholder="輸入暱稱"></label>
@@ -335,6 +417,7 @@ move(v);return}
 }
 try{simple=localStorage.smashStyle!=='pro'}catch{}
 const releases=[
+ ['2026.12.27 · 02','手機盤面與實戰教學','開啟遊戲先看公告。手機盤面把交易和敲盤放在同一頁，點「說明」看規則。新手教學要看準時機，再判斷何時賣出。'],
  ['2026.12.27','簡易模式也能調槓桿','單人與連線開盤都是 100%（1 倍）。拖曳或按加減可調至 1%～500%，持股中也能調。新倍率只影響接下來的漲跌。'],
  ['2026.12.25 · 02','開盤前，先見見對手','連線房新增雙方暱稱與座位。房主開始後，圓形轉場揭開今日目標，倒數結束才開盤。'],
  ['2026.12.25','兩種玩法，自己選','簡易開盤就持股，跌了直接敲。複雜保留槓桿與保證金。連線對戰沿用單人的買賣、倍率和自訂按鍵。'],
@@ -344,6 +427,17 @@ $('versions').innerHTML=releases.map(([v,title,msg])=>'<article><small>'+v+'</sm
 try{if(localStorage.smashRead!==releases[0][0])$('bulletin').classList.add('unread')}catch{}
 $('bulletin').onclick=()=>{$('updates').showModal();$('bulletin').classList.remove('unread');try{localStorage.smashRead=releases[0][0]}catch{}}
 $('readNews').onclick=()=>$('updates').close()
+$('helpBtn').onclick=()=>{
+ $('helpText').textContent=(!$('multi').hidden?($('roomLine').hidden?$('deskRules'):$('webRules')).textContent:('持股下跌時，點主圖或判定條敲盤。對準綠色或金色，連敲回黃線。平穩時誤敲 6 次會凍結 3 秒。'))+' '+(simple?'開盤自動買入。槓桿 100% 是 1 倍，可在持股時調整。':'先選比例與倍率再下單。現股先買後賣，放空先賣後買。成交後倍率鎖定。')
+ $('phoneHelp').showModal()
+}
+$('dismissHelp').onclick=()=>$('phoneHelp').close()
+document.addEventListener('touchmove',e=>{
+ let d=document.querySelector('dialog[open]')
+ if(!d)return
+ if(!d.contains(e.target)||d.id==='updates'&&!$('versions').contains(e.target))e.preventDefault()
+},{passive:false})
+
 function styleUI(lock=false){
  document.body.classList.toggle('easy',simple)
  $('slider').min=simple?1:0;$('slider').max=simple?500:15;$('slider').step=1
@@ -703,7 +797,7 @@ async function enterNet(action,code){
  $('roomPick').hidden=true;$('battle').hidden=false;$('roomLine').hidden=false;$('copyRoom').textContent='複製邀請'
  $('roomID').textContent='房號 '+room+' · 你是玩家 '+(mySeat+1)
  history.replaceState(null,'',location.pathname+'?mode=duel#room='+room)
- $('arena').style.display='block';players[1-mySeat].el.hidden=true;players[mySeat].pad.innerHTML=players[mySeat].pad.innerHTML.replace(/\[ [FJ] \]/,'[ '+label(keys[2])+' ]')
+ $('arena').style.display='block';players[1-mySeat].el.hidden=true;players[mySeat].pad.innerHTML=players[mySeat].pad.innerHTML.replace(/\[ *[FJ] *\]/,'[ '+label(keys[2])+' ]')
  let a=players[mySeat];a.pin=a.pad.querySelector('i');a.zone=a.pad.querySelector('em')
  acceptNet(out,start);netFrame();pollNet(epoch)
  }catch{if(epoch===netEpoch)$('notice').textContent='連線失敗，請使用公開網站再試一次。'}
@@ -837,37 +931,53 @@ $('match').onclick=()=>{if(online)return sendNet('start');
  players.forEach(a=>{a.time=0;a.ref=a.money/10000;if(roundNo>1){let c=a.ref;a.rows.shift();a.rows.push({o:c,h:c,l:c,c})}a.pad.disabled=false;a.el.querySelector('output').textContent='瞄準金色'})
  clockDay(0);graphDuel();$('multi').scrollIntoView({block:'start'});duelFrame()
 }
-let stage=0
+let stage=0,lessonLock=0,misses=0
 const tasks=[
- ['db','先買一股','現股是先買、後賣。現在股價 100 元，按下亮起的「買入」。'],
- ['demoQ','跌到 90 元了，敲一下！','白線進入綠色或金色時，點判定條。練習只要敲中一次，正式局可連敲。'],
- ['de','賣出，收回資金','股價已反彈到 105 元。按「賣出」賺 5 元，手上沒股票才能切換方向。'],
- ['ds','現在可以切換放空','點「放空」。正式局會先詢問是否進入測試，這裡可以直接練習。'],
- ['de','放空要先賣','預期股價會跌？在 105 元按「賣出」開空單。'],
- ['db','跌到 95 元，買回來','按「買入」回補。先賣 105 元，再花 95 元買回，差額就是你的獲利。'],
- ['practice','放空回補成功，賺了 10 元','現股先買後賣，放空先賣後買。真正開局時先用 1 倍，熟悉後再調槓桿。']
+ ['db','先買入，才有股票能救','手上有 100 元，股價也是 100 元。要持有一股，你會怎麼做？','空手 · $100','簡易模式會自動買入，這裡先練一次。'],
+ ['demoQ','股價跌到 90 元，快救回來！','看下方的白線。滑進綠色或金色時，點判定條敲盤。','持股 · −$10','紅色回補少，金色回補最多。'],
+ ['de','已反彈到 105 元，怎麼把錢收回？','買入時花了 100 元，現在帳面賺 5 元。選擇能把獲利變成現金的操作。','持股 · +$5','實戰要連敲多次，這次練習已幫你完成反彈。'],
+ ['ds','獲利 5 元！接下來練習看跌','現在空手，預期股價要跌。先切換交易方向。','空手 · $105','放空是複雜模式的進階操作，也可以直接開始玩。'],
+ ['de','預期 105 元會跌，先做哪一步？','放空時先借股票賣出，跌了再買回。選擇第一筆交易。','放空 · 未開倉','現股和放空的操作順序相反。'],
+ ['db','股價跌到 95 元，如何還股票？','剛才以 105 元賣出。選擇能補回股票、結算價差的操作。','空單 · +$10','105 − 95 = 10 元。'],
+ ['practice','完成！你已學會兩種交易方向','現股先買後賣，放空先賣後買。救市時記得看準白線再敲。','已平倉','開始單人模式，試著自己救回一次跌勢。']
 ]
 function teach(n){
- stage=n;let [id,title,hint]=tasks[n]
- $('steps').innerHTML=tasks.slice(0,6).map((_,j)=>'<i class="'+(j<n?'lit':'')+'"></i>').join('')
- $('stepno').textContent=n===6?'✓ 練習完成':(n<3?'現股':'放空')+'　'+(n+1)+' / 6'
+ stage=n;misses=0;lessonLock=performance.now()+500
+ let [id,title,hint,pos,coach]=tasks[n]
+ $('learnGoal').textContent=n<3?'目標 · 救回股票並賺 5 元':'進階 · 靠下跌賺 10 元'
+ $('positionDemo').textContent=pos;$('coach').textContent=coach
+ $('steps').innerHTML=[0,1,2].map(j=>'<i class="'+(j<=(n<3?n:n-3)?'lit':'')+'"></i>').join('')
+ $('stepno').textContent=n===6?'✓ 完成':(n<3?['買入','敲盤','收回現金'][n]:['切換方向','建立空單','買回'][n-3])+'　'+(n%3+1)+' / 3'
  $('task').textContent=title;$('hint').textContent=hint
  $('demoPrice').textContent='$'+[100,90,105,105,105,95,95][n]
  let prices=[96,98,95,96,99,98,102,101,103,100,99,100,...[[],[97,94,95,90],[97,94,95,90,93,98,97,105],[102,101,105],[102,101,105],[102,101,105,103,99,100,95],[102,101,105,103,99,100,95]][n]]
  $('tutorialK').innerHTML=kChart(prices.map((c,i)=>({o:prices[i-1]??95,c,h:Math.max(prices[i-1]??95,c)+1,l:Math.min(prices[i-1]??95,c)-1})),400,105,100,true)
- $('demoLabel').textContent=n===1?'↓ 瞄準綠色或金色，點這裡敲盤':n===2?'✓ 敲中了！行情反彈':'判定條 · 等待敲盤時機'
- for(let k of ['db','de','ds','dl','demoQ']){$(k).disabled=k!==id;$(k).classList.toggle('next',k===id);$(k).classList.toggle('selected',k===(n>=4?'ds':'dl'))}
- $('tryShort').hidden=n>=3;$('practice').hidden=n!==6
- feedback($(id))
+
+ $('demoLabel').textContent=n===1?'▼ 白線進入綠色或金色時點這裡':n===2?'✓ 敲盤成功 · 股價回升':'目前不需要敲盤'
+ $('demoQ').disabled=n!==1;$('demoQ').classList.toggle('next',n===1)
+ for(let k of ['db','de','ds','dl']){
+ $(k).disabled=n===1||n===6||(n===3?!['dl','ds'].includes(k):!['db','de'].includes(k))
+ $(k).classList.remove('next');$(k).classList.toggle('selected',k===(n>=4?'ds':'dl'))
+ }
+ $('tryShort').hidden=true;$('practice').hidden=n!==3&&n!==6
+ $('practice').textContent=n===3?'先玩單人 →':'開始遊戲 →'
 }
-for(let k of ['db','de','ds','demoQ'])$(k).onclick=()=>{
- if(k!==tasks[stage][0])return
- if(k==='demoQ'){let t=$('demoTrack').getBoundingClientRect(),v=($('demoTrack').firstElementChild.getBoundingClientRect().left-t.left)/t.width;if(v<.26||v>.84){$('demoLabel').textContent='差一點！等白線靠近中間再點';feedback($(k),'#ff818c');return}}
+for(let k of ['db','de','dl','ds','demoQ'])$(k).onclick=()=>{
+ if(performance.now()<lessonLock||stage===6)return
+ let right=tasks[stage][0]
+ if(k!==right){
+ $('coach').textContent=['空手沒有股票能賣，先買入一股。','','再買會增加持股，賣出才能收回現金。','現股靠上漲獲利。看跌時，選放空。','先賣出借來的股票，才能低價買回。','再次賣出會增加空單，買回才能還股票。'][stage]
+ if(++misses>=1)$(right).classList.add('next')
+ feedback($(k),'#ff818c');lessonLock=performance.now()+500;return
+ }
+ if(k==='demoQ'){
+ let t=$('demoTrack').getBoundingClientRect(),pin=$('demoTrack').firstElementChild.getBoundingClientRect(),v=(pin.left+pin.width/2-t.left)/t.width
+ if(v<.26||v>.84){$('coach').textContent='敲在紅區了。等白線靠近中間再試一次。';lessonLock=performance.now()+480;feedback($(k),'#ff818c');return}
+ }
  beep(430+stage*55);teach(stage+1)
 }
 $('again').onclick=()=>teach(0)
-$('tryShort').onclick=()=>teach(3)
-function page(id){styleUI(id==='game'||id==='guide');$('ruleBar').hidden=id==='guide';
+function page(id){if(matchMedia('(max-width:760px)').matches)$('plot').prepend($('news'));else $('plot').before($('news'));styleUI(id==='game'||id==='guide');$('ruleBar').hidden=id==='guide';
  if(id==='guide'&&$('guide').hidden)teach(0)
  if(id==='landing'){pendingShort=false;requestAnimationFrame(paintTape)}
 
@@ -883,7 +993,7 @@ function page(id){styleUI(id==='game'||id==='guide');$('ruleBar').hidden=id==='g
  }
 }
 $('ticker').innerHTML=stocks.map(a=>'<span>'+a[1]+'<i>$'+a[2].toFixed(2)+'</i></span>').join('')
-$('solo').onclick=$('practice').onclick=()=>page('home')
+$('solo').onclick=()=>page('home');$('practice').onclick=()=>{if(performance.now()>=lessonLock)page('home')}
 $('party').onclick=()=>page('multi')
 $('how').onclick=()=>page('guide')
 $('options').onclick=()=>$('prefs').click()
@@ -902,4 +1012,4 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  dot.animate([{transform:'scale(.5)'},{transform:'scale(2.5)',opacity:0}],350).onfinish=()=>dot.remove()
  })
 }
-document.querySelector('main').hidden=false;page('landing');$('fallback').remove();const mode=new URLSearchParams(location.search).get('mode');if(mode==='duel')$('party').click();if(mode==='test')$('toggle').click();</script></html>
+document.querySelector('main').hidden=false;page('landing');$('fallback').remove();const mode=new URLSearchParams(location.search).get('mode');if(mode==='duel')$('party').click();if(mode==='test')$('toggle').click();$('bulletin').click();</script></html>
