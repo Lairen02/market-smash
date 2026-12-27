@@ -1,13 +1,13 @@
 function settleTrade(p){
- p.cash=p.money;p.entry=0;p.margin=0;p.short=false
+ p.cash=p.money;p.carry=0;p.entry=0;p.margin=0;p.short=false
 }
 function orderTrade(p,sell,lev,size,short){
  if(p.entry){if(sell!==p.short)settleTrade(p);return}
  if(sell!==short)return
- p.entry=p.price;p.lev=lev;p.margin=p.cash*size;p.short=short
+ p.carry=0;p.entry=p.price;p.lev=lev;p.margin=p.cash*size;p.short=short
 }
 function mark(p){
- p.money=Math.max(0,Math.round(p.cash+(p.entry?(p.price-p.entry)*p.margin*p.lev/p.entry*(p.short?-1:1):0)))
+ p.money=Math.max(0,Math.round(p.cash+(p.carry||0)+(p.entry?(p.price-p.entry)*p.margin*p.lev/p.entry*(p.short?-1:1):0)))
  if(p.entry&&(p.short||p.lev>1)&&p.money<=p.margin/2){settleTrade(p);p.msg='已強制平倉'}
 }
 const reply=data=>Response.json(data,{headers:{'Cache-Control':'no-store'}})
@@ -30,7 +30,7 @@ function advance(g,now){
 }
 async function api(req,db){
  if(req.method!=='POST'||!req.headers.get('content-type')?.startsWith('application/json'))return reply({error:'請重新開啟遊戲'})
- const {action,code,key,seq,attack,at,easy,lev,size,short,nick}=await req.json()
+ const {action,code,key,seq,attack,at,easy,lev,size,short,nick,pct}=await req.json()
  const name=typeof nick==='string'?nick.trim().replace(/[<>\u0000-\u001f]/g,'').slice(0,12):''
  if(!/^[a-f0-9]{32}$/.test(key))return reply({error:'裝置識別失敗'})
  const query=(sql,...args)=>db.prepare(sql).bind(...args)
@@ -58,8 +58,13 @@ async function api(req,db){
    for(let p of g.ps){if(!p.price)p.price=1000000;let c=p.ref=p.price/10000;if(g.easy)orderTrade(p,false,1,1,false);p.rows.shift();p.rows.push({o:c,c,h:c,l:c});p.msg='瞄準金色';p.last=0}
   }
   let p=g.ps[i]
-  if((action==='buy'||action==='sell')&&g.phase==='live'&&now>=g.start&&[1,2,4,5,10,25,50,100,150,200,250,300,350,400,450,500].includes(lev)&&[.25,.5,1].includes(size)){
-   orderTrade(p,action==='sell',g.easy?1:lev,g.easy?1:size,!g.easy&&short===true);write=true
+  if(action==='gear'&&g.easy&&g.phase==='live'&&Number.isInteger(pct)&&pct>=1&&pct<=500){
+   p.lev=pct/100
+   if(p.entry)p.carry=p.money-p.cash-(p.price-p.entry)*p.margin*p.lev/p.entry
+   write=true
+  }
+  if((action==='buy'||action==='sell')&&g.phase==='live'&&now>=g.start&&(g.easy||[1,2,4,5,10,25,50,100,150,200,250,300,350,400,450,500].includes(lev))&&[.25,.5,1].includes(size)){
+   orderTrade(p,action==='sell',g.easy?p.lev:lev,g.easy?1:size,!g.easy&&short===true);write=true
   }
   if(action==='hit'&&p.entry&&g.phase==='live'&&Number.isSafeInteger(seq)&&seq===p.seq+1&&Number.isFinite(at)&&at>=g.start&&at>=now-2000&&at<=now+250&&at>=p.last){
    let gap=Math.abs(1-Math.abs(((at-g.start)/950+i)%2-1)-p.zone),good=gap<.22,gold=gap<.0704,amt=gold?40000:20000

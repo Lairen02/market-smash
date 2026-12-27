@@ -66,7 +66,7 @@ summary{cursor:pointer;color:#c5d2e7}#advanced{margin:8px 0 12px;font-size:14px}
 #arena{margin-top:8px}.lane{padding:8px}.lane button{padding:10px 6px;font-size:13px}.lane output{margin:4px 0;font-size:12px}.lane .rail{margin:5px 0 10px;height:17px}#verdict{margin:10px auto;font-size:14px}#duelTime{font: bold clamp(12px,2vw,18px) monospace;color:var(--l)}
 #roomPick{max-width:520px;margin:auto}#roomPick .box{padding:22px}#roomPick input{width:55%;min-width:0;text-transform:uppercase}#roomPick .go{width:100%}#localMode{margin-top:18px}#roomLine .row{flex-wrap:wrap;gap:5px;margin-top:10px}#roomID{font-size:14px;color:var(--l)}#roomLine:not([hidden])~.row .back,#roomLine:not([hidden])~#deskRules,#roomLine[hidden]~#webRules{display:none}#roomLine:not([hidden])~.row{margin-top:8px}
 #ruleBar{display:flex;align-items:center;gap:10px;margin:10px auto;flex-wrap:wrap}#ruleBar div{display:flex;padding:3px;background:#0b1320;border-radius:12px}#ruleBar button{font-size:14px;padding:7px 14px}#ruleBar [aria-pressed=true]{background:var(--l);color:#0a131c;font-weight:bold}#ruleBar button:disabled{opacity:1;cursor:default}#bulletin{margin-left:auto}#bulletin.unread:after{content:' ●';color:var(--l)}#updates{max-width:min(92vw,500px);line-height:1.65}#versions article{border-top:1px solid #344459;padding:12px 0}#versions b{color:var(--l)}#versions p{margin:4px 0}
-.easy #gear,.easy #size,.easy #directions,.easy #payout,.easy #advanced,.easy #shortHelp,.easy #keysHint,.easy #game>small{display:none!important}
+.easy #mult{min-width:48px!important;color:var(--l)}.easy #slider{min-width:40px;flex:1}.easy #size,.easy #directions,.easy #payout,.easy #advanced,.easy #shortHelp,.easy #keysHint,.easy #game>small{display:none!important}
 #onlineOrders{margin:7px 0}#onlineOrders #trade{min-width:50%}#onlineOrders #keysHint{font-size:12px}#onlineOrders #pos{font-size:14px}#onlineOrders #info{font-size:12px}
 @media(max-width:640px){#ruleNote{order:3;width:100%;font-size:12px}#ruleBar{gap:4px}#onlineOrders #trade{min-width:100%}#onlineOrders{padding:8px}#onlineOrders #keysHint{display:none}#onlineOrders #directions button{font-size:12px;padding:6px}#multi #boards{height:23svh}}
 #battle.waitRoom{max-width:740px;margin:auto}#battle.waitRoom>:not(#roomLine,#seats,#verdict,#match){display:none!important}
@@ -94,7 +94,7 @@ summary{cursor:pointer;color:#c5d2e7}#advanced{margin:8px 0 12px;font-size:14px}
 <div id="demoGraph"><svg id="tutorialK" viewBox="0 0 400 105" preserveAspectRatio="none"></svg><b id="demoPrice"></b></div>
 <button id="demoQ"><span id="demoLabel"></span><div id="demoTrack"><i></i></div></button>
 <div class="actions"><button id="dl">現股</button><button id="ds">放空</button><button id="db">買入</button><button id="de">賣出</button></div><div class="row"><button id="again">重練</button><button id="tryShort">練習放空 →</button><button class="go" id="practice">玩單人模式 →</button></div></div>
-<details class="box"><summary>快捷鍵與進階規則</summary><p id="lesson"></p><p>平穩期誤敲 6 次會凍結 3 秒。紅、綠、金分別回補這段最大跌幅的 3%、10%、20%。</p><p>新手先用 1 倍。槓桿會放大損益，成交後鎖定。權益降到初始保證金一半時強制平倉。持倉時本金不變，預估損益會隨市場變動。平倉、強平或收盤後才更新本金。收盤資金帶到下一局，歸零後補回 100 萬。</p></details></div>
+<details class="box"><summary>快捷鍵與進階規則</summary><p id="lesson"></p><p>平穩期誤敲 6 次會凍結 3 秒。紅、綠、金分別回補這段最大跌幅的 3%、10%、20%。</p><p>簡易版 100% 為 1 倍，500% 為 5 倍，持股時可調整。複雜版成交後鎖定。權益降到初始保證金一半時強制平倉。持倉時本金不變，預估損益會隨市場變動。平倉、強平或收盤後才更新本金。收盤資金帶到下一局，歸零後補回 100 萬。</p></details></div>
 <div id="multi" hidden>
 <div id="roomPick"><button class="back">← 主頁</button><h2>雙人敲盤</h2><small>房主在上方選擇玩法。加入房間時自動同步。</small><div class="box"><small>ONLINE　｜　每輪 10 分鐘</small><h2>與朋友連線</h2><label>玩家暱稱　<input id="aliasName" maxlength="12" autocomplete="nickname" style="text-transform:none" placeholder="輸入暱稱"></label>
 <p>建立房號</p><div class="row"><input id="newRoom" aria-label="自訂房號" maxlength="10" autocomplete="off" placeholder="留空隨機產生"><button id="hostRoom" style="background:var(--l);color:#101922">建立房間</button></div><p>加入房號</p>
@@ -170,10 +170,36 @@ try{awards=JSON.parse(localStorage.getItem('smashAwards')||'{}')}catch{}
 let names=['將股市拯救於水火之中','我傾家蕩產也要開槓桿','我重生了我負債千億','搏一搏把單車變寶馬']
 function earn(i){if(test)return;if(awards[i])return;awards[i]=true;try{localStorage.setItem('smashAwards',JSON.stringify(awards))}catch{}toast('★ '+names[i])}
 $('ach').onclick=()=>{$('awards').innerHTML=names.map((n,i)=>'<div class="box"><em>'+(awards[i]?'★ 已解鎖':'☆ 未解鎖')+'</em><h3>'+n+'</h3><p>'+['同局跌至開盤價 10% 以下，再親手敲回開盤價','以 500× 開倉','累計破產 10 次 · 目前 '+real.failures+' 次','單次股價變動或敲擊獲利至少 1,000 萬'][i]+'</p></div>').join('');$('aw').showModal()}
-$('plus').onclick=()=>gear(levels.indexOf(L)+1)
-$('minus').onclick=()=>gear(levels.indexOf(L)-1)
+$('plus').onclick=()=>gear(gearIndex()+1)
+$('minus').onclick=()=>gear(gearIndex()-1)
 $('slider').oninput=e=>gear(Number(e.currentTarget.value))
-function gear(i){if(simple)return;if(online){if(netState.ps[mySeat].entry)return;L=levels[Math.max(0,Math.min(15,i))];drawOrders();return}if(!sync()||now()<until||entry)return
+let carry=0,pendingPct=0,gearDelay,gearBusy=false
+function gearIndex(){return simple?Math.round(L*100):levels.indexOf(L)}
+function displayGear(){
+ $('slider').value=gearIndex();$('mult').textContent=simple?gearIndex()+'%':L+'×'
+ $('slider').setAttribute('aria-valuetext',simple?gearIndex()+'%，'+L+' 倍':L+' 倍')
+}
+async function flushGear(){
+ if(!online||!pendingPct||gearBusy)return
+ let pct=pendingPct,epoch=netEpoch;gearBusy=true
+ await sendNet('gear',{pct})
+ if(epoch!==netEpoch)return
+ gearBusy=false
+ if(pendingPct!==pct)return flushGear()
+ pendingPct=0
+ if(online){if(netState.ps[mySeat].lev!==pct/100)toast('倍率尚未同步，請重試');drawOrders()}
+}
+function gear(i){if(simple){
+ let pct=Math.max(1,Math.min(500,Math.round(i)))
+ if(online){
+ if(!duel){displayGear();return}
+ L=pct/100;displayGear();pendingPct=pct;clearTimeout(gearDelay);gearDelay=setTimeout(flushGear,100);return
+ }
+ if(!sync()||now()<until){displayGear();return}
+ L=pct/100
+ if(entry){let prior=floating();qty=margin*L/entry;carry=prior-(p-entry)*qty;peak=Math.max(peak,L)}
+ displayGear();update();return
+}if(online){if(netState.ps[mySeat].entry)return;L=levels[Math.max(0,Math.min(15,i))];drawOrders();return}if(!sync()||now()<until||entry)return
 L=levels[Math.max(0,Math.min(15,i))];$('slider').value=levels.indexOf(L);$('mult').textContent=L+'×';update()}
 function roll(){center=.21+.58*Math.random();phase=Math.random()*2;started=now();$('zone').style.left=(center*100-20)+'%';aim()}
 function aim(){point=1-Math.abs((phase+Math.max(0,now()-started)/1050)%2-1);$('pin').style.left='calc('+point*100+'% - 2px)'}
@@ -181,11 +207,11 @@ function candle(){return {o:p,h:p,l:p,c:p}}
 let short=false,ceiling=0,span=0
 function goal(){return short?ceiling:target}
 let wantShort=false,margin=0,qty=0
-function floating(){return entry?(p-entry)*qty*(short?-1:1):0}
+function floating(){return entry?carry+(p-entry)*qty*(short?-1:1):0}
 function equity(){return Math.max(0,cash+floating())}
 function maintenance(){return entry&&(short||L>1)?margin*.5:0}
 function closePosition(){
- cash=equity();entry=qty=margin=ceiling=span=0;short=false
+ cash=equity();carry=0;entry=qty=margin=ceiling=span=0;short=false
 }
 $('size').onchange=()=>{if(online)return drawOrders();if(run&&!entry)update()}
 function feedback(el,color='#bcfa56'){
@@ -215,7 +241,7 @@ function tradeUI(){
  $('longSide').setAttribute('aria-pressed',String(!wantShort))
  $('side').textContent=test?'↘ 放空':'↘ 放空 · 測試'
  $('directionText').textContent=entry?(short?'買入回補後可切換':'賣出後可切換'):(wantShort?'先賣後買，跌了賺':'先買後賣，漲了賺')
- $('slider').setAttribute('aria-valuetext',L+' 倍')
+ displayGear()
  $('advancedTitle').textContent=entry?'資金明細 · 倍率鎖定，先'+(short?'買回':'賣出')+'再調整':'資金明細 · 下單前可調整倍率'
  $('side').setAttribute('aria-pressed',String(wantShort))
  $('free').textContent=fmt(Math.max(0,cash-margin+Math.min(0,floating())))
@@ -238,7 +264,7 @@ let target=0,nextShock,wrong,until,panic,failed,news,fx=[],burst=false,paused=fa
 function now(){return performance.now()-startAt}
 function statusUI(){
 let frozen=until>now(),alert=nextShock-tick<=2&&!target
-for(let id of ['slider','minus','plus','size'])$(id).disabled=frozen||!!entry||(id==='side'&&!test)
+for(let id of ['slider','minus','plus','size'])$(id).disabled=frozen||!!entry&&(!simple||id==='size')
 let active=goal()&&entry&&!frozen
 if(active)aim()
 $('track').style.opacity=active?1:.28
@@ -309,6 +335,7 @@ move(v);return}
 }
 try{simple=localStorage.smashStyle!=='pro'}catch{}
 const releases=[
+ ['2026.12.27','簡易模式也能調槓桿','單人與連線開盤都是 100%（1 倍）。拖曳或按加減可調至 1%～500%，持股中也能調。新倍率只影響接下來的漲跌。'],
  ['2026.12.25 · 02','開盤前，先見見對手','連線房新增雙方暱稱與座位。房主開始後，圓形轉場揭開今日目標，倒數結束才開盤。'],
  ['2026.12.25','兩種玩法，自己選','簡易開盤就持股，跌了直接敲。複雜保留槓桿與保證金。連線對戰沿用單人的買賣、倍率和自訂按鍵。'],
  ['2026.12.21','好友房與閃電錘','用房號邀請朋友跨裝置對戰。點主頁的錘子，看看 K 線能飛多高。']
@@ -319,9 +346,10 @@ $('bulletin').onclick=()=>{$('updates').showModal();$('bulletin').classList.remo
 $('readNews').onclick=()=>$('updates').close()
 function styleUI(lock=false){
  document.body.classList.toggle('easy',simple)
+ $('slider').min=simple?1:0;$('slider').max=simple?500:15;$('slider').step=1
  $('easy').disabled=$('pro').disabled=lock
  $('easy').setAttribute('aria-pressed',simple);$('pro').setAttribute('aria-pressed',!simple)
- $('ruleNote').textContent=(lock?'本局固定 · ':'')+(simple?'開盤持股 · 全額買賣 · 專心敲盤':'自選倉位 · 1～500 倍 · 保證金')
+ $('ruleNote').textContent=(lock?'本局固定 · ':'')+(simple?'開盤持股 · 1%～500% · 100% 為 1 倍':'自選倉位 · 1～500 倍 · 保證金')
 }
 for(let id of ['easy','pro'])$(id).onclick=()=>{simple=id==='easy';try{localStorage.smashStyle=simple?'easy':'pro'}catch{}styleUI();choose()}
 choose();let base=1e6,test=false,real={money:1e6,failures:0},demo={...real},defaults=['KeyA','KeyD','Space','KeyQ','KeyE'],keys=[...defaults],stride=5,listen=-1,seq=''
@@ -377,13 +405,13 @@ $('crash').onclick=()=>{if(run&&test){$('calm').checked=false;nextShock=tick;mar
 $('rise').onclick=()=>{if(run&&test){recover();$('lab').close()}}
 $('broke').onclick=()=>{if(run&&test){closePosition();cash=0;finish()}}
 save();bindings()
-$('start').onclick=()=>{wantShort=!simple&&test&&pendingShort;pendingShort=false;short=false;$('advanced').open=false;entry=qty=margin=ceiling=span=0;$('size').value=simple?'1':'.5';$('strike').textContent='金色收尾可突破黃線';base=wallet().money;if(!base)return;calmUntil=good=tail=0;player=$('nick').value.trim()||'匿名玩家';page('game');$('title').textContent=stocks[ix][0]+' / '+stocks[ix][1];cash=base;p=visibleP=stocks[ix][2];bars=[candle()];L=peak=1;$('mult').textContent='1×';$('slider').value=0;ready=lastResult=maximum=0;crisis=deep=false;nextShock=10+Math.floor(Math.random()*6);target=wrong=until=panic=0;failed=burst=false;fx=[];tick=hits=trend=fall=0;window.scrollTo(0,0);run=true;startAt=performance.now();beep(500);if(simple){entry=p;margin=cash;qty=cash/p}update();frame()}
+$('start').onclick=()=>{wantShort=!simple&&test&&pendingShort;pendingShort=false;short=false;$('advanced').open=false;entry=qty=margin=ceiling=span=0;$('size').value=simple?'1':'.5';$('strike').textContent='金色收尾可突破黃線';base=wallet().money;if(!base)return;calmUntil=good=tail=0;player=$('nick').value.trim()||'匿名玩家';page('game');$('title').textContent=stocks[ix][0]+' / '+stocks[ix][1];cash=base;p=visibleP=stocks[ix][2];bars=[candle()];carry=0;L=peak=1;displayGear();ready=lastResult=maximum=0;crisis=deep=false;nextShock=10+Math.floor(Math.random()*6);target=wrong=until=panic=0;failed=burst=false;fx=[];tick=hits=trend=fall=0;window.scrollTo(0,0);run=true;startAt=performance.now();beep(500);if(simple){entry=p;margin=cash;qty=cash/p}update();frame()}
 function sync(){if(!run)return false;let elapsed=Math.min(180,Math.floor((performance.now()-startAt)/1000))
 while(tick<elapsed){tick++;bars.push(candle());if(tick*1000>=until)market();else nextShock++;if(!run)return false}
 statusUI()
 if(elapsed>=180){finish();return false}
 let t=180-elapsed;$('time').textContent='0'+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');$('bar').value=t;return true}
-function order(selling){if(online){if(duel&&Date.now()+offset<netState.start){toast('等待開盤');return}if(duel&&!sending){sending=true;sendNet(selling?'sell':'buy',{lev:L,short:wantShort,size:+$('size').value}).finally(()=>sending=false)}return}
+function order(selling){if(online){if(pendingPct){toast('倍率同步中，請稍候');return}if(duel&&Date.now()+offset<netState.start){toast('等待開盤');return}if(duel&&!sending){sending=true;sendNet(selling?'sell':'buy',{lev:L,short:wantShort,size:+$('size').value}).finally(()=>sending=false)}return}
  if(!sync()||now()<until)return
  if(entry){
  if(selling===short)return
@@ -445,7 +473,7 @@ cv.onpointerdown=hit;document.onkeydown=e=>{
 if(online){
  if(!$('iris').hidden||!$('seats').hidden)return;let i=keys.indexOf(e.code)
  if(i>=0){e.preventDefault();if(e.repeat)return
- if(i===2)netHit();else if(i>=3)$(i===3?'buy':'sell').click();else gear(levels.indexOf(L)+(i?1:-1)*(e.shiftKey?stride:1))
+ if(i===2)netHit();else if(i>=3)$(i===3?'buy':'sell').click();else gear(gearIndex()+(i?1:-1)*(e.shiftKey?stride:1))
  }else if(['Digit1','Digit2'].includes(e.code))switchStock(+e.code.slice(-1)-1)
  return
 }
@@ -454,7 +482,7 @@ if(duel){if(e.code==='Digit1'||e.code==='Digit2')switchStock(Number(e.code.at(-1
  if(!run)return
  let i=keys.indexOf(e.code);if(i<0)return
  e.preventDefault();if(e.repeat)return
- if(i>=3)$(i===3?'buy':'sell').click();else if(i===2)hit(e);else gear(levels.indexOf(L)+(i?1:-1)*(e.shiftKey?stride:1))
+ if(i>=3)$(i===3?'buy':'sell').click();else if(i===2)hit(e);else gear(gearIndex()+(i?1:-1)*(e.shiftKey?stride:1))
 }
 function frame(){if(!sync())return;requestAnimationFrame(frame);let w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h)
 let count=w<500?25:52, data=bars.slice(-count),step=(w-78)/count
@@ -596,9 +624,9 @@ let orderNodes=[$('directions'),$('advanced'),$('keysHint'),$('gear'),$('trade')
 const dock=document.createElement('div');dock.id='onlineOrders';dock.className='box';dock.hidden=true;$('arena').after(dock)
 function drawOrders(){
  let a=netState.ps[mySeat],holding=!!a.entry
- if(holding){L=a.lev;wantShort=a.short;$('size').value=String(a.margin/a.cash).replace(/^0\./,'.')}
- $('mult').textContent=L+'×';$('slider').value=levels.indexOf(L)
- for(let id of ['slider','minus','plus','size','side','longSide'])$(id).disabled=holding
+ if(simple)L=pendingPct?pendingPct/100:a.lev;if(holding){if(!simple)L=a.lev;wantShort=a.short;$('size').value=String(a.margin/a.cash).replace(/^0\./,'.')}
+ displayGear()
+ for(let id of ['slider','minus','plus','size','side','longSide'])$(id).disabled=simple?!duel:holding
  $('side').textContent='↘ 放空';$('longSide').setAttribute('aria-pressed',String(!wantShort));$('side').setAttribute('aria-pressed',String(wantShort))
  $('directionText').textContent=holding?'持倉中 · 倍率鎖定':wantShort?'先賣後買':'先買後賣'
  $('buy').disabled=!duel||(holding?!a.short:wantShort);$('sell').disabled=!duel||(holding?a.short:!wantShort)
@@ -639,7 +667,7 @@ function lobbyTransition(g){
  setTimeout(reveal,395)
  }else reveal()
 }
-function dropNet(){
+function dropNet(){clearTimeout(gearDelay);pendingPct=0;gearBusy=false;
  openedAt=0;waitingRoom(false);$('iris').hidden=true
 
  if(online){simple=prevSimple;styleUI();choose();for(let el of orderNodes)$('payout').parentElement.append(el);dock.hidden=true;for(let id of ['side','longSide'])$(id).disabled=false}
