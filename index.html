@@ -158,7 +158,45 @@ dialog{overscroll-behavior:contain;max-height:88dvh;overflow:auto}
  #roomLine[hidden]~#boards{margin:0}
 }
 @media(max-width:760px){#multi #tabs button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#multi #quote span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#updates::backdrop{background:#030913ce}}
-@media(max-width:760px) and (max-height:610px){body:has(#battle:not([hidden])) #ruleBar{margin-top:0}body:has(#battle:not([hidden])) main{padding-top:1px}} </style>
+@media(max-width:760px) and (max-height:610px){body:has(#battle:not([hidden])) #ruleBar{margin-top:0}body:has(#battle:not([hidden])) main{padding-top:1px}} #roomTitle{display:none}
+#battle.waitRoom #roomTitle{display:flex;align-items:center;justify-content:space-between;margin:clamp(8px,2.5dvh,28px) 0 14px}
+#roomTitle h2{margin:0;font-size:clamp(23px,5vw,32px);color:white}
+#seatCount{font-weight:bold;font-size:14px;background:#16283e;border-radius:20px;color:#b5d8ff;padding:6px 13px}
+#battle.waitRoom #roomLine .row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;background:#121f30;border:1px solid #30425b;border-radius:15px;padding:12px}
+#battle.waitRoom #roomID{display:block;letter-spacing:1px;color:var(--l);font:bold clamp(18px,4.9vw,27px) monospace;user-select:all}
+#battle.waitRoom #roomID:before{content:'房號';display:block;font:13px system-ui;color:#b5c5d8;letter-spacing:0;margin-bottom:3px}
+#battle.waitRoom #roomLine button{min-height:42px;font-size:14px;padding:8px 12px}
+#battle.waitRoom #copyRoom{background:var(--l);color:#101923;font-weight:800}
+#battle.waitRoom #leaveRoom{color:#ffacb8}
+#battle.waitRoom #seats{padding:18px 0 0;min-height:0;width:100%}
+#lineup article.vacant{opacity:1;background:#101928;border-color:#536783;color:#adbed4}
+#lineup .vacant b{color:#b0c0d5;font-weight:500}
+#lineup .mine span{font-weight:800}
+#battle.waitRoom #verdict{color:#cdd8ea;margin:14px 0;font-size:14px}
+#multi #lobbyRule{font-size:14px;margin:16px 0;padding:10px 0;border-block:1px solid #273448}
+@media(max-width:760px){
+ body:has(#battle.waitRoom) #ruleBar{display:none}
+ #battle.waitRoom #roomTitle{margin:2.5dvh 0 1.6dvh}
+ #battle.waitRoom #roomLine .row{padding:10px;gap:6px}
+ #battle.waitRoom #roomLine button{padding:8px 10px}
+ #battle.waitRoom #seats{padding:2.3dvh 0 0}
+ #lineup{grid-template-columns:minmax(0,1fr);gap:1.6dvh}
+ #lineup strong{display:none}
+ #lineup article{grid-template-columns:clamp(44px,13vw,62px) minmax(0,1fr) auto;grid-template-rows:auto auto;min-height:clamp(86px,13dvh,118px);align-items:center;text-align:left;gap:3px 12px;padding:12px;border-radius:16px}
+ #lineup i{grid-area:1/1/3/2;font-size:24px;text-align:center;border-radius:12px;background:#ffffff0d;padding:12px 0}
+ #lineup small{grid-area:1/2;color:inherit;font-size:13px}
+ #lineup b{grid-area:2/2;font-size:18px;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+ #lineup span{grid-area:1/3/3/4;font-size:13px;white-space:nowrap}
+ #multi #lobbyRule{font-size:13px;line-height:1.55;margin:2dvh 0;padding:10px 0}
+ #battle.waitRoom #match{font-size:17px;width:100%;padding:12px;min-height:46px}
+ #battle.waitRoom #verdict{margin:1.6dvh 0}
+}
+@media(max-width:355px),(max-height:610px) and (max-width:760px){
+ #battle.waitRoom #roomLine .row{padding:8px;gap:5px}#battle.waitRoom #roomLine button{padding:7px;font-size:13px}
+ #battle.waitRoom #roomID{letter-spacing:0;font-size:17px}
+ #lineup article{padding:9px;gap:3px 8px;min-height:76px}#lineup b{font-size:16px}#multi #lobbyRule{font-size:12px;margin:10px 0;padding:7px 0}
+}
+</style>
 <aside id="fallback" class="box" style="max-width:500px;margin:12vh auto;line-height:1.8"><strong>MARKET SMASH</strong><h2>敲盤！遊戲尚未啟動</h2><p>檔案預覽可能無法執行遊戲。請先下載，若是 ZIP 檔，請先解壓縮。</p><p>在手機「我的檔案」找到下載的 HTML，選擇「開啟方式」→ Chrome。請確認瀏覽器允許 JavaScript。</p><i>看到四檔股票就可以開始了。</i></aside><main hidden><header><strong><i>▰▰</i> MARKET SMASH</strong><div><button id="prefs">設定</button> <button id="ach">成就</button> <button id="sound">音效 開</button> <button id="rank">♛ 排行榜</button></div></header>
 <div id="ruleBar"><div><button id="easy">簡易</button><button id="pro">複雜</button></div><small id="ruleNote"></small><button id="helpBtn">說明</button><button id="bulletin">公告</button></div>
 <dialog id="phoneHelp"><div class="row"><b>玩法說明</b><button id="dismissHelp">關閉</button></div><p id="helpText"></p></dialog><dialog id="updates"><div class="row"><h2>更新公告</h2><button id="readNews">知道了</button></div><div id="versions"></div></dialog>
@@ -182,10 +220,10 @@ dialog{overscroll-behavior:contain;max-height:88dvh;overflow:auto}
 <p>建立房號</p><div class="row"><input id="newRoom" aria-label="自訂房號" maxlength="10" autocomplete="off" placeholder="留空隨機產生"><button id="hostRoom" style="background:var(--l);color:#101922">建立房間</button></div><p>加入房號</p>
 <div class="row"><input id="roomCode" aria-label="房號" placeholder="輸入朋友的房號" maxlength="10" autocomplete="off"><button id="joinRoom">加入房間</button></div><p id="notice" role="status"></p></div>
 <button id="localMode">共用一台裝置遊玩 →</button></div>
-<div id="battle" hidden><div id="roomLine" hidden><div class="row"><b id="roomID"></b><button id="copyRoom">複製邀請</button><button id="leaveRoom">離開</button></div></div>
-<section hidden id="seats"><small>MARKET SMASH　 /　 1 VS 1</small><h2>開盤準備室</h2><div id="lineup">
-<article><small>01　房主</small><i>01</i><b id="who0"></b><span id="state0"></span></article><strong>VS</strong>
-<article><small>02　挑戰者</small><i>02</i><b id="who1"></b><span id="state1"></span></article></div><p id="lobbyRule"></p></section>
+<div id="battle" hidden><div id="roomLine" hidden><div id="roomTitle"><h2>開盤準備室</h2><span id="seatCount"></span></div><div class="row"><b id="roomID"></b><button id="copyRoom">複製邀請</button><button id="leaveRoom">離開</button></div></div>
+<div hidden id="seats"><div id="lineup">
+<article><small>房主</small><i>01</i><b id="who0"></b><span id="state0"></span></article><strong>VS</strong>
+<article><small>挑戰者</small><i>02</i><b id="who1"></b><span id="state1"></span></article></div><p id="lobbyRule"></p></div>
 <div class="row"><button class="back">← 主頁</button><b id="day"></b><b id="duelTime"></b></div><progress id="sessionBar" max="600"></progress>
 <div class="row" id="tabs"><button id="stock0"></button><button id="stock1"></button></div>
 <div class="box">
@@ -417,6 +455,7 @@ move(v);return}
 }
 try{simple=localStorage.smashStyle!=='pro'}catch{}
 const releases=[
+ ['2026.12.27 · 03','準備室重新排版','房號和邀請按鈕放在一起。手機上分兩列顯示房主和挑戰者，亮色標記自己的位置。雙方到齊後由房主開盤。'],
  ['2026.12.27 · 02','手機盤面與實戰教學','開啟遊戲先看公告。手機盤面把交易和敲盤放在同一頁，點「說明」看規則。新手教學要看準時機，再判斷何時賣出。'],
  ['2026.12.27','簡易模式也能調槓桿','單人與連線開盤都是 100%（1 倍）。拖曳或按加減可調至 1%～500%，持股中也能調。新倍率只影響接下來的漲跌。'],
  ['2026.12.25 · 02','開盤前，先見見對手','連線房新增雙方暱稱與座位。房主開始後，圓形轉場揭開今日目標，倒數結束才開盤。'],
@@ -738,16 +777,20 @@ function lobbyTransition(g){
  let wait=['wait','ready'].includes(g.phase)
  if(wait){
  waitingRoom(true)
+ $('seatCount').textContent=g.phase==='wait'?'1 / 2 人':'2 / 2 人'
+ $('roomID').textContent=room
+ $('who'+mySeat).parentElement.classList.add('mine')
+ $('who'+(1-mySeat)).parentElement.classList.remove('mine')
  for(let i=0;i<2;i++){
  let blank=i===1&&g.phase==='wait'
- $('who'+i).textContent=blank?'等待加入':g.names?.[i]||'玩家 '+(i+1)
- $('state'+i).textContent=blank?'尚未入座':i===mySeat?'● 你':'● 已加入'
+ $('who'+i).textContent=blank?'等待朋友':g.names?.[i]||'玩家 '+(i+1)
+ $('state'+i).textContent=blank?'等待中':i===mySeat?'● 你':'● 已加入'
  $('who'+i).parentElement.classList.toggle('vacant',blank)
  }
- $('lobbyRule').textContent=(simple?'簡易 · 自動持股':'複雜 · 自選倍率')+'　/　每人 100 萬　/　每輪 10 分鐘'
+ $('lobbyRule').textContent=(simple?'簡易 · 自動持股':'複雜 · 自選倍率')+' ｜ 每人 100 萬 ｜ 10 分鐘'
  return
  }
- let left=g.start-Date.now()-offset
+ $('roomID').textContent='房號 '+room+' · 你是玩家 '+(mySeat+1);let left=g.start-Date.now()-offset
  if(g.phase!=='live'||left<=0){waitingRoom(false);$('iris').hidden=true;return}
  if(openedAt===g.start)return
  openedAt=g.start
