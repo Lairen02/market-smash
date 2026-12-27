@@ -1,3 +1,12 @@
+function validCode(v){return typeof v==='string'&&/^[A-Z0-9]{4}$/.test(v)&&/[A-Z]/.test(v)&&/[0-9]/.test(v)}
+function randomCode(){
+ for(;;){
+  const n=crypto.getRandomValues(new Uint32Array(1))[0]
+  if(n>=Math.floor(4294967296/1679616)*1679616)continue
+  const id=(n%1679616).toString(36).padStart(4,'0').toUpperCase()
+  if(validCode(id))return id
+ }
+}
 function settleTrade(p){
  p.cash=p.money;p.carry=0;p.entry=0;p.margin=0;p.short=false
 }
@@ -30,19 +39,24 @@ function advance(g,now){
 }
 async function api(req,db){
  if(req.method!=='POST'||!req.headers.get('content-type')?.startsWith('application/json'))return reply({error:'請重新開啟遊戲'})
- const {action,code,key,seq,attack,at,easy,lev,size,short,nick,pct}=await req.json()
+ const {action,code:rawCode,key,seq,attack,at,easy,lev,size,short,nick,pct}=await req.json()
+ const code=typeof rawCode==='string'?rawCode.trim().toUpperCase():null
  const name=typeof nick==='string'?nick.trim().replace(/[<>\u0000-\u001f]/g,'').slice(0,12):''
  if(!/^[a-f0-9]{32}$/.test(key))return reply({error:'裝置識別失敗'})
  const query=(sql,...args)=>db.prepare(sql).bind(...args)
  if(action==='create'){
-  if(code!==''&&!/^[A-Z0-9]{4,10}$/.test(code))return reply({error:'房號限 4～10 碼英文字母或數字'})
-  const id=code||crypto.randomUUID().replaceAll('-','').slice(0,10).toUpperCase(),g={names:[name||"玩家 1",""],easy:easy===true,ps:[createPlayer(),createPlayer()],phase:'wait',tick:0,start:0,round:1,seed:Date.now()>>>0}
+  if(code!==''&&!validCode(code))return reply({error:'四碼房號須含英文和數字'})
+  const g={names:[name||"玩家 1",""],easy:easy===true,ps:[createPlayer(),createPlayer()],phase:'wait',tick:0,start:0,round:1,seed:Date.now()>>>0}
   await query('DELETE FROM rooms WHERE expires < ?',Date.now()).run()
+  for(let attempt=0;attempt<10;attempt++){
+  const id=code||randomCode()
   let created=await query('INSERT OR IGNORE INTO rooms VALUES(?,?,?,0,?,?)',id,key,'',JSON.stringify(g),Date.now()+14400000).run()
-  if(!created.meta.changes)return reply({error:'這個房號已有人使用，請換一組或直接加入'})
-  return reply({code:id})
+  if(created.meta.changes)return reply({code:id})
+  if(code)return reply({error:'這個房號已有人使用，請換一組或直接加入'})
+  }
+  return reply({error:"房號忙碌，請再試一次"})
  }
- if(!/^[A-Z0-9]{4,10}$/.test(code))return reply({error:'請輸入 4～10 碼英數房號'})
+ if(!code||!/^[A-Z0-9]{4,10}$/.test(code))return reply({error:'請輸入四碼英數房號'})
  for(let attempt=0;attempt<5;attempt++){
   let r=await query('SELECT * FROM rooms WHERE code=?',code).first(),now=Date.now()
   if(!r||r.expires<now)return reply({error:'房間不存在或已過期'})

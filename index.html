@@ -217,8 +217,8 @@ dialog{overscroll-behavior:contain;max-height:88dvh;overflow:auto}
 <details class="box"><summary>快捷鍵與進階規則</summary><p id="lesson"></p><p>平穩期誤敲 6 次會凍結 3 秒。紅、綠、金分別回補這段最大跌幅的 3%、10%、20%。</p><p>簡易版 100% 為 1 倍，500% 為 5 倍，持股時可調整。複雜版成交後鎖定。權益降到初始保證金一半時強制平倉。持倉時本金不變，預估損益會隨市場變動。平倉、強平或收盤後才更新本金。收盤資金帶到下一局，歸零後補回 100 萬。</p></details></div>
 <div id="multi" hidden>
 <div id="roomPick"><button class="back">← 主頁</button><h2>雙人敲盤</h2><small>房主在上方選擇玩法。加入房間時自動同步。</small><div class="box"><small>ONLINE　｜　每輪 10 分鐘</small><h2>與朋友連線</h2><label>玩家暱稱　<input id="aliasName" maxlength="12" autocomplete="nickname" style="text-transform:none" placeholder="輸入暱稱"></label>
-<p>建立房號</p><div class="row"><input id="newRoom" aria-label="自訂房號" maxlength="10" autocomplete="off" placeholder="留空隨機產生"><button id="hostRoom" style="background:var(--l);color:#101922">建立房間</button></div><p>加入房號</p>
-<div class="row"><input id="roomCode" aria-label="房號" placeholder="輸入朋友的房號" maxlength="10" autocomplete="off"><button id="joinRoom">加入房間</button></div><p id="notice" role="status"></p></div>
+<p>建立房號</p><div class="row"><input id="newRoom" aria-label="自訂四碼房號" maxlength="4" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="留空隨機產生"><button id="hostRoom" style="background:var(--l);color:#101922">建立房間</button></div><p>加入房號</p>
+<div class="row"><input id="roomCode" aria-label="房號" placeholder="四碼，例如 R7N2" maxlength="4" autocapitalize="characters" spellcheck="false" autocomplete="off"><button id="joinRoom">加入房間</button></div><p id="notice" role="status"></p></div>
 <button id="localMode">共用一台裝置遊玩 →</button></div>
 <div id="battle" hidden><div id="roomLine" hidden><div id="roomTitle"><h2>開盤準備室</h2><span id="seatCount"></span></div><div class="row"><b id="roomID"></b><button id="copyRoom">複製邀請</button><button id="leaveRoom">離開</button></div></div>
 <div hidden id="seats"><div id="lineup">
@@ -455,6 +455,7 @@ move(v);return}
 }
 try{simple=localStorage.smashStyle!=='pro'}catch{}
 const releases=[
+ ['2026.12.27 · 04','房號縮成四碼','建立房間時可自訂四碼，例如 R7N2，或留空自動產生。至少包含一個英文字母和一個數字，大小寫都能加入。'],
  ['2026.12.27 · 03','準備室重新排版','房號和邀請按鈕放在一起。手機上分兩列顯示房主和挑戰者，亮色標記自己的位置。雙方到齊後由房主開盤。'],
  ['2026.12.27 · 02','手機盤面與實戰教學','開啟遊戲先看公告。手機盤面把交易和敲盤放在同一頁，點「說明」看規則。新手教學要看準時機，再判斷何時賣出。'],
  ['2026.12.27','簡易模式也能調槓桿','單人與連線開盤都是 100%（1 倍）。拖曳或按加減可調至 1%～500%，持股中也能調。新倍率只影響接下來的漲跌。'],
@@ -813,7 +814,7 @@ function dropNet(){clearTimeout(gearDelay);pendingPct=0;gearBusy=false;
  cancelAnimationFrame(timerId);$('arena').style.display='';$('roomLine').hidden=true
 }
 window.addEventListener('hashchange',()=>{if(online&&['left','end'].includes(netState?.phase))rooms();if(!online&&!$('roomPick').hidden)$('roomCode').value=new URLSearchParams(location.hash.slice(1)).get('room')||''});function rooms(){
- dropNet();if(!$('aliasName').value)$('aliasName').value=$('nick').value;$('roomPick').hidden=false;$('battle').hidden=true;$('notice').textContent='房號可用 4～10 碼英文字母或數字。留空會自動產生。'
+ dropNet();if(!$('aliasName').value)$('aliasName').value=$('nick').value;$('roomPick').hidden=false;$('battle').hidden=true;$('notice').textContent='四碼房號須含英文和數字，不分大小寫。建立時留空可自動產生。'
  $('roomCode').value=new URLSearchParams(location.hash.slice(1)).get('room')||''
 }
 $('localMode').onclick=()=>{styleUI(true);$('ruleNote').textContent='同機街機 · F / J 雙人敲盤';$('roomPick').hidden=true;$('battle').hidden=false;initArena()}
@@ -829,6 +830,9 @@ async function postNet(action,data={}){
  return await res.json()
 }
 async function enterNet(action,code){
+ if(!(action==='create'&&!code)&&!(/^[A-Z0-9]{4}$/.test(code)&&/[A-Z]/.test(code)&&/[0-9]/.test(code))&&!(action==='join'&&code===new URLSearchParams(location.hash.slice(1)).get('room')&&/^[A-Z0-9]{4,10}$/.test(code))){
+ $('notice').textContent='請輸入四碼，至少一個英文字母和一個數字，例如 R7N2。';return
+ }
  if(location.protocol==='file:'||location.hostname.endsWith('github.io')){location.href='https://market-smash-ren.lairen0211.chatgpt.site/?mode=duel';return}
  dropNet();let epoch=netEpoch;room=code;$('notice').textContent='正在連線…'
  try{
