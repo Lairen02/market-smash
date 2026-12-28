@@ -212,6 +212,9 @@ dialog{overscroll-behavior:contain;max-height:88dvh;overflow:auto}
 #hitFx{position:fixed;inset:0;z-index:90;pointer-events:none;box-shadow:inset 0 0 55px #ff335977}
 #hitMsg{position:absolute;top:24%;left:50%;transform:translateX(-50%);font-size:clamp(13px,2vw,18px);font-weight:bold;white-space:nowrap;padding:9px 14px;background:#42172bf5;border:1px solid #ff738b;border-radius:10px;color:#ffd9dd}
 @media(max-width:640px){#finalCards{grid-template-columns:1fr;gap:20px;padding:0 14px}#finalCards article{padding:12px 8px}#finalCards b{margin:3px auto;font-size:25px}#scorePair{margin-top:10px}#scorePair h2{margin:4px auto 20px}#multi #nextBalance{margin:16px auto 4px}#finalCards article.champ:before{font-size:25px;top:-15px}}
+button.back{color:#ffb8bc;background:rgba(255,113,125,.095);border-color:rgba(255,145,152,.32)}
+@media(hover:hover){button.back:hover{color:#ffd0d2;background:rgba(255,113,125,.17);border-color:rgba(255,145,152,.55)}}
+button.back:active{background:rgba(255,113,125,.23)}
 </style>
 <aside id="fallback" class="box" style="max-width:500px;margin:12vh auto;line-height:1.8"><strong>MARKET SMASH</strong><h2>敲盤！遊戲尚未啟動</h2><p>檔案預覽可能無法執行遊戲。請先下載，若是 ZIP 檔，請先解壓縮。</p><p>在手機「我的檔案」找到下載的 HTML，選擇「開啟方式」→ Chrome。請確認瀏覽器允許 JavaScript。</p><i>看到四檔股票就可以開始了。</i></aside><main hidden><header><strong><i>▰▰</i> MARKET SMASH</strong><div><button id="prefs">設定</button> <button id="ach">成就</button> <button id="sound">音效 開</button> <button id="rank">♛ 排行榜</button></div></header>
 <div id="ruleBar"><div><button id="easy">簡易</button><button id="pro">複雜</button></div><small id="ruleNote"></small><button id="helpBtn">說明</button><button id="bulletin">公告</button></div>
@@ -472,6 +475,7 @@ move(v);return}
 }
 try{simple=localStorage.smashStyle!=='pro'}catch{}
 const releases=[
+ ['2026.12.28','返回主頁','返回主頁按鈕改為淡紅色，方便和其他操作區分。'],
  ['2026.12.27 · 05','雙人對戰改版','目標淡出後直接開盤。開局波動與連擊傷害降低，受擊會有警示。收盤一起看雙方資產，破產玩家再戰時補回 100 萬。'],
  ['2026.12.27 · 04','房號縮成四碼','建立房間時可自訂四碼，例如 R7N2，或留空自動產生。至少包含一個英文字母和一個數字，大小寫都能加入。'],
  ['2026.12.27 · 03','準備室重新排版','房號和邀請按鈕放在一起。手機上分兩列顯示房主和挑戰者，亮色標記自己的位置。雙方到齊後由房主開盤。'],
